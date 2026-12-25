@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Investing · 05 | Testing the signal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#142f33;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:970px;margin:auto;padding:0 24px}header{display:flex;justify-content:space-between;padding-block:21px;font-weight:650}small,.sub,footer{font-size:14px;color:#516366}.tag,header{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}section{border:1px solid #dce3df;border-radius:17px;background:#fff;margin-bottom:18px;padding:clamp(16px,3.8vw,36px)}.hero{background:#113839;color:#fff;border:0}.hero .tag{color:#abe5ca}.hero p{color:#d6e5e3;max-width:680px}.hero h1{font:normal clamp(35px,5.1vw,54px)/1.07 Georgia;letter-spacing:-.03em;max-width:710px;margin:18px 0}.hero a{color:#bef8da}h2{font:normal clamp(26px,4vw,36px)/1.12 Georgia;letter-spacing:-.025em;margin:.4em 0}h3{margin:24px 0 7px;font-size:18px}p{margin:10px 0 16px}a,.tag{color:#16685c}a{text-underline-offset:3px}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{padding:16px 18px;background:#eff5f1;border-radius:12px;min-width:0}.big{font-size:clamp(24px,4vw,34px);letter-spacing:-.045em;font-weight:600;display:block}.neg{color:#ae4027}.pos{color:#0a7060}.group{display:flex;gap:8px;align-items:center;margin:15px 0;flex-wrap:wrap}select,button{font:inherit;font-weight:550;font-size:15px;max-width:100%;padding:10px;border:1px solid #aebeba;border-radius:8px;background:white;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#134d49;color:white}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;border-bottom:1px solid #dae3de;padding:9px 5px}th{font-size:13px;font-weight:550;color:#556968}th:first-child,td:first-child{text-align:left;padding-left:0}tr:last-child td{border:0}.bars{margin:14px 0}.bar{display:grid;grid-template-columns:44px 1fr 86px;gap:9px;font:14px/1.95 ui-monospace,monospace;align-items:center;text-align:right}.track{height:20px;position:relative;background:linear-gradient(to right,#f3f5f2 49.8%,#afc1be 49.8% 50.2%,#f3f5f2 50.2%)}i{position:absolute;height:14px;top:3px;background:#228777}.red{background:#cc684e}.note{background:#fcf2e7;padding:15px 18px;border-radius:10px;color:#664124}summary{cursor:pointer;font-weight:600}details{margin-top:16px}label{display:block;font-size:14px}input{width:100%;display:block;accent-color:#167869;margin:14px 0}footer{padding:8px 0 36px}b{font-weight:650}output{float:right;font-weight:650}section{scroll-margin:10px}
+@media(max-width:600px){main,header{padding-inline:10px}.cols{gap:7px}.box{padding:11px 9px}table{font-size:13px}th{font-size:12px}th,td{padding:7px 3px}header{font-size:10px}.bar{grid-template-columns:34px 1fr 76px;font-size:13px}.big{font-size:23px}.sub,small{font-size:13px}.group select{width:100%}.box small{display:block}.hero nav{gap:10px}}
+</style>
+<header><span>Neural Investing / 05</span><span>25 Dec 2026</span></header>
+<main><section class="hero"><div class="tag">Decision &nbsp; / &nbsp; Research only</div><h1>The ranking failed its replication test.</h1><p>The model found a large historical spread in 13F holdings. Much of it disappeared after accounting for familiar stock characteristics. The ranking reversed in a separate Berkshire portfolio.</p>
+<nav><a href="#returns">Returns</a><a href="#replication">Berkshire</a><a href="#coverage">Forecasts</a><a href="#paper">Paper portfolio</a></nav></section>
+<section id="returns"><div class="tag">01 &nbsp; / &nbsp; 2015–2025</div><h2>What did the ranking add?</h2>
+<p>Each December, rank eligible businesses by the fraction of 4,096 discounted cash flow scenarios in which operating value exceeds enterprise value. Compare equal-weighted groups over the next calendar year.</p>
+<div class="group"><button id="primary" aria-pressed="true">13F holdings</button><button id="dow" aria-pressed="false">Dow</button></div>
+<div class="sub" id="sample"></div>
+<div class="group"><select aria-label="Comparison" id="metric"><option value="spread">Top minus bottom third</option><option value="adjust">After controls</option><option value="active">Top third vs all ranked</option><option value="avoid">Exclude bottom third vs all</option><option value="avoidAdjust">Exclusion after controls</option><option value="quality">Low vs high net debt</option><option value="combo">Four simple signals</option></select></div>
+<div class="cols" id="scores" aria-live="polite"></div><div class="bars" id="bars"></div>
+<p class="sub" id="test"></p><div id="comparisons"></div>
+<p class="sub">Means are arithmetic differences in percentage points (pp). Each portfolio pays 10 basis points on entry and exit. Spreads compare two long portfolios. They exclude financing and short selling costs. The sign test counts positive years and assumes independent, equally likely signs.</p>
+<details><summary>How the controls work</summary><p>Within each year, regress score ranks on the ranks of EBIT / enterprise value, operating margin, negative net debt / market capitalization, log market capitalization and trailing momentum through November. Rank the residuals and rebuild both groups. The four-signal comparison equally weights the same ranked characteristics except size. The small annual samples make these rankings unstable.</p>
+<p>The 13F manager roster was selected retrospectively. Historical Dow membership addresses constituent turnover. The two samples share 37 company-years and the same 11 market years. The 372 ranked observations represent 335 distinct company-years. Annual outcomes include verified exits, with event cash held at zero yield. The experiment reuses years seen during earlier development.</p></details>
+<h3>Did the lowest scores flag severe losses?</h3><div id="loss"></div>
+<h3>Monthly factor check</h3><div id="monthly"></div>
+<details><summary>How missing returns change the result</summary><div id="stress"></div><p class="sub">These four hypothetical paths preserve each known annual payoff. They only test sensitivity to timing. The main monthly regression uses observed histories and reranks the available names. Annual tests retain all nine missing histories across the two samples.</p></details>
+</section>
+<section id="replication"><div class="tag">02 &nbsp; / &nbsp; Additional 2025 test</div><h2>Berkshire’s top holdings</h2>
+<p>Of the 30 largest reported Q3 2024 share positions, 18 passed the screen. The highest-ranked six lost 17.28% on average. The lowest six gained 0.17%.</p>
+<div id="represults"></div>
+<p>Restricting the test to the 12 names absent from both earlier 2025 rankings still produced a −16.84 pp spread. The 18 eligible names returned −1.81% versus +9.28% for all 30 equally weighted. Eligibility itself mattered.</p>
+<p class="sub">This test reuses 2025 and a manager in the original roster. It cannot provide an independent time holdout. The all-30 benchmark does not track Berkshire’s actual position weights.</p>
+<details><summary>Inspect all 18 scores and returns</summary><div id="berk"></div></details>
+</section>
+<section id="coverage"><div class="tag">03 &nbsp; / &nbsp; Six SEC filing cohorts</div><h2>The 80% ranges missed too often.</h2>
+<p>At each March 31 from 2018 through 2023, forecast three-year revenue growth and operating margin using filings available by then. Among 1,840 issuers with at least $50 million in starting revenue, 5,187 of 6,671 forecasts had matched outcomes.</p>
+<div id="bounds"></div><p class="note">Even if all 1,484 unmatched forecasts landed inside their ranges, coverage would remain below 70% for both measures.</p>
+<details><summary>See each cohort and selection rules</summary><div id="cohorts"></div>
+<p>U.S.-incorporated December year-end filers with original Q1 10-K submissions, positive revenue and reported operating income in consecutive years. Exclude SIC 6000–6999 and missing SIC. Use annual figures and two-digit industry peers in this adaptation. Revenue growth is annualized. Revlon and Party City remain in formation years even where later results disappear.</p><p>Missing filings can reflect acquisitions, distress, changed reporting dates or missing tags. The bounds treat every missing forecast as a miss or a hit. They do not impute investment payoffs. Removing the revenue floor gives 8,436 observations, 6,168 matched and 52.8% margin coverage.</p></details>
+<h3>Wider ranges helped, at a cost</h3><div id="repair"></div>
+<p class="sub">For 2021–23, 2,823 of 3,588 outcomes matched. Widen each side using the 80th percentile of scaled errors from earlier forecasts whose outcomes had matured. Industry estimates require at least 30 prior matches, otherwise use pooled errors. Coverage improved by more than doubling average width. These revisions remain experimental.</p></section>
+<section id="paper"><div class="tag">04 &nbsp; / &nbsp; Prospective test only</div><h2>2027 paper portfolio</h2>
+<p>The rule selected five stocks at 20% each. Four are semiconductor businesses, putting 80% of the test in one industry. Only two scored above 50%. The rule selects by rank regardless of absolute score.</p><div id="targets"></div>
+<p class="sub">Signals use the 18 December 2026 close and a 20 December information cutoff. Simulated entry and exit use the final closes of 2026 and 2027, with 10 bp per side. Compare against all 17 eligible stocks equally weighted and SPY. No orders, fills or automatic tracking.</p>
+<h3>Explore the margin required by price</h3>
+<p>Choose a stock and vary revenue growth or the discount rate. The reverse DCF solves for the year-three operating margin needed to justify the observed enterprise value. It holds that margin constant thereafter.</p>
+<div class="group"><select id="ticker" aria-label="Stock"></select><button id="reset">Reset inputs</button></div>
+<div id="spot" class="sub"></div>
+<div class="box"><label>Annual growth, years 1–3 <output id="gOut"></output><input id="g" type="range" min="-30" max="65" step="0.01"></label><label>Discount rate <output id="wOut"></output><input id="w" type="range" min="5.5" max="17" step="0.01"></label></div>
+<div class="cols" style="margin-top:10px" id="margins"></div>
+<p class="sub">A dash means no solution between −50% and 100%. The fixed model margin and original scenario score stay unchanged when you vary these assumptions. The score measures how often modeled value exceeds price under the chosen assumptions. It cannot tell you the probability of earning a positive return.</p>
+<details><summary>Portfolio construction and data quality</summary><p>19 of 24 managers had qualifying original Q3 filings. Rank their ten largest long share positions by manager count, then rank points and CUSIP. Take 20 distinct issuer codes. TSM and ASML are foreign reporters and SPCX lacked complete financial inputs. The 10-year Treasury yield was 4.99%, with a 5.5 pp discount premium. Cash flow assumes 23% tax on positive EBIT, reinvestment on growth and 2.5% terminal growth.</p>
+<p>We verified 15 of 17 eligible prices against a second source. LRCX and VEEV used one source. The financial window ends in November, so MU uses its September quarter. Including separately tagged current debt in six cases and current debt securities as cash for NVDA left both the Berkshire and prospective rankings unchanged. The archive retains the original convention.</p></details>
+</section>
+<section><div class="tag">05 &nbsp; / &nbsp; Decision rule</div><h2>Keep the model in research.</h2>
+<p>Both main samples needed at least eight positive years out of eleven for the controlled spread and exclusion test, two-sided sign p below 0.05, and a positive monthly six-factor intercept with t above 1.96. Berkshire also needed a positive spread. The combined test failed. Eleven years cannot rule out a smaller effect.</p>
+<p>The next useful evidence is an untouched return period and a security-level history that includes delistings and distributions across the wider universe. The large filing test measures operating forecasts only.</p>
+<p class="sub">Inputs from <a href="https://financeapis.dev/">financeapis.dev</a>, <a href="https://formthirteen.com/">FormThirteen</a>, <a href="https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets">SEC filings</a>, historical price and distribution records, and the <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth French Data Library</a>. The two providers agreed on Altimeter’s Q3 2026 filing accession and top ten holdings by identifier, shares and value.</p></section>
+<footer>Neural Investing Engine · 05 &nbsp; / &nbsp; Research simulation<br>Run <code>sh run.sh</code> with Python 3, NumPy and SciPy to replay the annual checks, filings and portfolios. The archive includes monthly regression summaries. To recompute them, <code>sh run.sh --factors</code> downloads the source files separately under the data provider’s terms.</footer></main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id),put=(k,h)=>$(k).innerHTML=h,pc=(v,n=1)=>v==null?'—':(100*v).toFixed(n)+'%',pp=v=>(v>0?'+':'')+(100*v).toFixed(2)+' pp',shade=v=>'<b class="'+(v<0?'neg':'pos')+'">'+pp(v)+'</b>',box=(a,b)=>'<div class="box"><small>'+a+'</small><span class="big">'+b+'</span></div>',table=(h,r)=>'<table><thead><tr>'+h.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+let mode='primary';
+function draw(next=mode){
+ mode=next;const d=D[mode],k=$('metric').value,s=d.stats[k],z=D.diagnostics[mode],r=d.regressions.spread,annual=d.annual;
+ for(let id of ['primary','dow'])$(id).setAttribute('aria-pressed',mode===id);
+ const count=key=>annual.reduce((m,v)=>m+v[key],0);
+ put('sample',count('count')+' ranked observations · '+(mode==='primary'?'Retrospectively selected manager roster':'Historical index constituents'));
+ put('scores',box('Mean annual difference',shade(s.avg))+box('Positive years',s.w+' / '+s.n));
+ const peak=Math.max(...annual.map(a=>Math.abs(a[k])));
+ put('bars',annual.map(a=>{let v=a[k],w=Math.abs(v)*49/peak;return '<div class="bar">'+a.year+'<div class="track"><i class="'+(v<0?'red':'')+'" style="left:'+(v<0?50-w:50)+'%;width:'+w+'%"></i></div>'+pp(v)+'</div>'}).join(''));
+ put('test','Median '+pp(s.median)+' · Two-sided sign test p = '+s.p.toFixed(3)+' · Scale fits the selected series.');
+ put('comparisons',table(['Comparison','Mean','Wins'],[['Raw spread','spread'],['After controls','adjust'],['Exclude lowest third','avoid'],['Exclusion after controls','avoidAdjust'],['Low net debt','quality'],['Four simple signals','combo']].map(([n,k])=>[n,shade(d.stats[k].avg),d.stats[k].w+'/11'])));
+ put('loss',table(['Group','Losses over 20%','Rate'],[['Excluded',z.removed],['Retained',z.retained]].map(([n,q])=>[n,q.bad+' / '+q.n,pc(q.bad/q.n)]))+'<p class="sub">The lowest third contained the year’s worst performer in '+z.caught+' of 11 years.</p>');
+ put('monthly','<p>On '+count('monthlyN')+' of '+count('count')+' observations with monthly histories, the annualized intercept for the raw top-minus-bottom spread was <b>'+pc(r.alpha,2)+' (t = '+r.t.toFixed(2)+')</b>. The exclusion test gave '+pc(d.regressions.avoid.alpha,2)+' (t = '+d.regressions.avoid.t.toFixed(2)+').</p><p class="sub">132 monthly returns with weights drifting between annual resets. Regress the spread on market, size, value, profitability, investment and momentum. Multiply the monthly intercept by 12. Newey–West errors use three lags. With 12 lags the spread t-statistic is '+r.t12.toFixed(2)+'.</p>');
+ put('stress','<p>'+annual.filter(a=>a.omitted.length).map(a=>a.year+' '+a.omitted.join(', ')).join(' · ')+'</p>'+table(['Assumed timing','Intercept','t'],[['Smooth','smooth'],['January','first'],['December','last'],['Market-shaped','market']].map(([n,k])=>[n,pc(z.stress[k].alpha,2),z.stress[k].t.toFixed(2)])));
+}
+$('primary').onclick=()=>draw('primary');$('dow').onclick=()=>draw('dow');$('metric').onchange=()=>draw();draw();
+const b=D.berkshire,c=D.breadth,p=D.paper.positions;
+put('represults',table(['Berkshire test','Top minus bottom'],[['All 18 ranked',shade(b.result.spread)],['After controls',shade(b.control.spread)],['12 nonoverlapping names',shade(b.novel.spread)]]));
+put('berk',table(['Stock','Group','Score','2025 return'],b.positions.map(a=>[a.ticker,a.bucket,pc(a.p),pc(a.factor*999/1001-1,2)]))+'<p class="sub">Excluded '+b.excluded.map(a=>a[0]).join(', ')+'.</p>');
+put('bounds',table(['Measure','Matched','All-case bounds'],[['Sales CAGR',c.full.sales],['EBIT margin',c.full.margin]].map(([n,q])=>[n,pc(q.hit),pc(q.lower)+' – '+pc(q.upper)])));
+put('cohorts',table(['Year','Matched','Sales','Margin'],Object.entries(c.annual).map(([n,q])=>[n,q.matched+' / '+q.n,pc(q.sales.hit),pc(q.margin.hit)])));
+put('repair',table(['Margin range','Coverage','Mean width'],[['Original','margin'],['Pooled errors','pooled'],['Industry errors','sector']].map(([n,k])=>[n,pc(c.late[k].hit), (c.late[k].width*100).toFixed(1)+' pp'])));
+put('targets',table(['Stock','Score','Model margin','Implied'],p.slice(0,5).map(a=>[a.ticker,pc(a.p),pc(a.target),pc(a.implied)])));
+put('ticker',p.map((a,i)=>'<option value="'+i+'">'+a.ticker+' · '+a.bucket+' group</option>').join(''));
+function solve(a,g,w){
+ const [m,,,lt,h,,r]=a.params;
+ function ev(M){let s=1,v=0;for(let i=1;i<=10;i++){let x=i<=3?g:.025+(g-.025)*2**(-(i-3)/h),delta=s*x;s+=delta;let op=s*(i<3?m+(M-m)*i/3:M);v+=(op-.23*Math.max(0,op)-Math.max(delta,0)/Math.exp(lt))/(1+w)**i}
+ return v+s*1.025*Math.max(0,M)*.77*(1-.025/r)/(w-.025)/(1+w)**10}
+ let lo=-.5,hi=1,spot=a.ev/a.sales;if(ev(hi)<spot||ev(lo)>spot)return null;
+ for(let i=0;i<42;i++){let mid=(lo+hi)/2;if(ev(mid)>spot)hi=mid;else lo=mid}return (lo+hi)/2
+}
+function show(reset=false){let a=p[+$('ticker').value];if(reset){$('g').value=100*a.params[1];$('w').value=100*a.params[5]}
+ let g=+$('g').value/100,w=+$('w').value/100;
+ $('gOut').value=pc(g,2);$('wOut').value=pc(w,2);
+ put('spot',a.ticker+' · $'+a.spot.toFixed(2)+' · EV / sales '+(a.ev/a.sales).toFixed(2)+'× · Score '+pc(a.p,2)+'<p>Latest margin '+pc(a.m)+' · Period ended '+a.end+'</p>');
+ put('margins',box('Required margin',pc(solve(a,g,w)))+box('Model margin',pc(a.target)))}
+$('ticker').onchange=$('reset').onclick=()=>show(true);$('g').oninput=$('w').oninput=()=>show();show(true);
+</script></html>

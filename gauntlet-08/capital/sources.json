@@ -1,0 +1,134 @@
+{
+  "2014q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2014q4.zip",
+    "sha256": "c82395b7df380a95b30d652784372a5439dea9ed750d89784822bb643cbc4930",
+    "count": 6786,
+    "size": 87639973
+  },
+  "2014q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2014q3.zip",
+    "sha256": "4d10510a2f17a6da8012d83f66bed7fbb434bca2529f7b2a92043c522d2c52b1",
+    "count": 6731,
+    "size": 87408142
+  },
+  "2015q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2015q4.zip",
+    "sha256": "1723b41ef2a1d3ea6595f6052ef229a80e03cd183391ca9e297a894f9e589d83",
+    "count": 6538,
+    "size": 83007568
+  },
+  "2015q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2015q3.zip",
+    "sha256": "9301fa2e346aa6b3a48a36cafab80d1aab5d7970e60bfd168d53ba852a4deca9",
+    "count": 6535,
+    "size": 82751989
+  },
+  "2016q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2016q4.zip",
+    "sha256": "b8a9550c386ea95eefcc95fc3b3c19f2b1428c0a7f46d5d547a671c3f9284e26",
+    "count": 6073,
+    "size": 79400707
+  },
+  "2016q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2016q3.zip",
+    "sha256": "4d014b8ee4476887aba067c59bfef967d4b12c905d4b1b3f89e8ff7ff7310156",
+    "count": 5519,
+    "size": 71116399
+  },
+  "2017q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2017q4.zip",
+    "sha256": "be03bfd71f356a7f53d82a40ee907bb51aec4f61d6ce97f059f2df785bc37658",
+    "count": 5886,
+    "size": 76051784
+  },
+  "2017q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2017q3.zip",
+    "sha256": "5aa58d799c4fb3f5f98974eb713696d1aebe747a01a794e7ac58517631b5735d",
+    "count": 5797,
+    "size": 74356472
+  },
+  "2018q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2018q4.zip",
+    "sha256": "ecc103d0979dacdf6cfcc7f0b2273f7b6046c41a3aa7f2e2aacfb8ccd45bc122",
+    "count": 5776,
+    "size": 62895777
+  },
+  "2018q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2018q3.zip",
+    "sha256": "30030056223c456d5cb7a42722ffa990345fda12deb5cfff723b1ae47dc9bf8d",
+    "count": 5649,
+    "size": 87202498
+  },
+  "2019q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2019q4.zip",
+    "sha256": "1f997c123b6d2fe892eeca0a5f12687e718ab5ae031f148b4a5d82f2689daec3",
+    "count": 5592,
+    "size": 98753299
+  },
+  "2019q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2019q3.zip",
+    "sha256": "4c57e36f04b54a2b9917537e12974cba68353f765affbf168bd506478780e13e",
+    "count": 5500,
+    "size": 89829588
+  },
+  "2020q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2020q4.zip",
+    "sha256": "7cabec2c9b90511983623e6db3869b24c7a894466bd409f060a8da32790ae68e",
+    "count": 5556,
+    "size": 89811373
+  },
+  "2020q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2020q3.zip",
+    "sha256": "6a402070d4b1f12db0d2256533b38705735684ecb58bc12ce53a61dd12abe26e",
+    "count": 5356,
+    "size": 87582976
+  },
+  "2021q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q4.zip",
+    "sha256": "30d21449c0488e71dfb88ba8f85644a0e72194864e95111b3c1c120b3514c594",
+    "count": 6422,
+    "size": 102642081
+  },
+  "2021q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2021q3.zip",
+    "sha256": "0fae2ceb149c0fe7e83b35b19157f910c864dee7e25d5ecf8b93dc42ee261b99",
+    "count": 6165,
+    "size": 97252395
+  },
+  "2022q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2022q4.zip",
+    "sha256": "83bdc7a9545479eb64d118688c888ba8e7554ebc774f3ab8a8b0cc1decb87f28",
+    "count": 6438,
+    "size": 111091525
+  },
+  "2022q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2022q3.zip",
+    "sha256": "4bbfdc953177acf1a430a9f0a624dd8244bc81292d42872107d0446d06167c26",
+    "count": 6367,
+    "size": 97589396
+  },
+  "2023q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q4.zip",
+    "sha256": "ad23c5505e59b7305e16bfebb8bb839476689330b85a3e1ce216f809b18d1521",
+    "count": 5977,
+    "size": 120272357
+  },
+  "2023q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2023q3.zip",
+    "sha256": "f075d721dde4393dabd49c1746578294ada4665ec29c85c2b3184f44f6f09187",
+    "count": 5907,
+    "size": 117776944
+  },
+  "2024q4": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q4.zip",
+    "sha256": "9a2cbbaf39c94aa642b33d512f4def92b198d3bfd12d2267bcd27abe55b9902d",
+    "count": 5598,
+    "size": 122932548
+  },
+  "2024q3": {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/2024q3.zip",
+    "sha256": "b1823f2d65189f0d5ecbb1968d683c59df762129ae1b23bda0394093a69e0da9",
+    "count": 5510,
+    "size": 118280418
+  }
+}

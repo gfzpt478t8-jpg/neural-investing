@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What would justify the price? · Neural Investing 04</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#173737;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1020px;padding:27px 28px 80px;margin:auto}header,.row,.tab,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,b.label,small,.pill{font-size:12px;font-weight:650;letter-spacing:1.4px;text-transform:uppercase}header{border-bottom:1px solid #abb8ac;padding-bottom:17px}small,.muted,label,footer{color:#516a68}.muted,footer{font-size:14px}.lead{font-size:clamp(17px,2.1vw,21px);line-height:1.47;max-width:790px}h1,h2,.num{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.036em}h1{font-size:clamp(39px,6.3vw,67px);margin:38px 0 16px}h2{font-size:clamp(27px,4vw,36px);margin:40px 0 15px}h3{margin:18px 0 5px;font-size:19px}p{margin:10px 0 16px}b.label{color:#016859}.card,details{padding:21px 24px;background:#fffefa;border:1px solid #d5dad3;border-radius:12px;margin:12px 0}.card h2{margin-top:5px}.grid,.stats,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.split{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{gap:0;background:#123d3b;color:white;border-radius:12px;margin:16px 0}.stats>div{padding:20px}.stats small{color:#c7e4db}.stats .num{color:#fff}.stats>div+div{border-left:1px solid #43716d}.num{display:block;font-size:clamp(28px,4vw,42px);margin:6px 0}.tab{justify-content:flex-start;gap:6px;margin-top:27px}button,select,input{font:inherit;color:inherit;min-height:43px}button,select{cursor:pointer;border:1px solid #aebfb7;background:#fffefa;padding:8px 14px;border-radius:8px}button.on{color:white;background:#11685d;border-color:#11685d}button:hover{box-shadow:0 0 0 2px #87bcb4}select{width:100%;margin-top:5px;color:#143937}label{font-size:14px;display:block;font-weight:600}summary{cursor:pointer;font-weight:650}summary+p{margin-top:16px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}td,th{padding:10px 9px;border-bottom:1px solid #e0e4dc;text-align:right}th{font-size:12px;color:#53716d}td:first-child,th:first-child{text-align:left;padding-left:1px}tr:last-child td{border:0}.neg{color:#aa3e25}.pos,a{color:#006e60}.hold{background:#edf3e9}.chart{display:grid;gap:6px;margin:20px 0}.barrow{display:grid;grid-template-columns:52px 1fr 85px;align-items:center;gap:6px;font-size:14px}.barrow span:last-child{text-align:right;font-weight:600}.track{height:19px;background:linear-gradient(to right,#f0f3ed 49.8%,#9fb5ad 49.8%,#9fb5ad 50.2%,#f0f3ed 50.2%);position:relative}.track i{position:absolute;height:100%;background:#16776a}.track i.down{background:#cc6b4c}.reserve{border-top:1px dashed #91a599;padding-top:9px;margin-top:3px}.callout{border-left:3px solid #cf7857;padding:2px 0 2px 16px}.chip{font-size:12px;font-weight:600;letter-spacing:.03em;padding:3px 7px;border-radius:4px;background:#f0e2d4;color:#893410}hr{border:0;border-bottom:1px solid #dce1d9;margin:20px 0}.panel{padding:16px;background:#eff3ea;border-radius:9px;margin:16px 0}.panel p:last-child,.card p:last-child,details p:last-child{margin-bottom:0}output{float:right}input{width:100%;accent-color:#11685d}a{overflow-wrap:anywhere}button.mini{border:none;background:none;border-radius:0;color:#006756;font-weight:650;padding:0;min-height:32px;text-decoration:underline}details .grid{margin-top:14px}.wrap td{white-space:normal}.wrap td:last-child{white-space:nowrap}.wrap{white-space:normal}footer{margin-top:25px}ul{padding-left:19px}li{margin:7px 0}
+@media(max-width:620px){main{padding:18px 14px 52px}.card,details{padding:16px 14px}header{font-size:10px;letter-spacing:1px}h1{margin-top:25px}.grid,.split{grid-template-columns:1fr;gap:9px}.stats>div{padding:12px 8px}.stats small{display:block;letter-spacing:0;font-size:11px;text-transform:none}.stats .num{font-size:clamp(21px,6vw,32px)}.card .num{font-size:27px}.stats{gap:0}.tab button{padding:9px;font-size:14px;flex-grow:1}.barrow{grid-template-columns:38px 1fr 73px;font-size:13px}.grid .num{display:inline;float:right;font-size:22px;margin:0}td,th{padding:9px 6px}.chip{font-size:11px}.row h3{margin:3px 0}.stats small+span{white-space:nowrap}}
+.chart svg{width:100%;display:block}.chart{display:block;margin:16px 0}.stats .num{font-family: Georgia,serif}.tab{margin:18px 0}.metric-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:15px 0 0}.metric-row strong{font:normal 45px/1.1 Georgia;color:#07695e}.metric-row span{color:#496966}.hero{background:#113b39;border-radius:14px;color:#fffcf5;padding:27px 30px;margin:17px 0}.hero .muted,.hero small{color:#c3dfda}.hero .num{font-size:clamp(35px,5vw,55px)}.hero .split{gap:20px}.hero p{margin-bottom:0}.hero .split div+div{border-left:1px solid #61827b;padding-left:28px}.hero small{display:block}.legend{font-size:13px;font-weight:600}.track i{border-radius:1px}.panel{margin-top:20px}.labgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px}.pale{background:#eff3ea;padding:15px;border-radius:9px}.pale p{font-size:14px}.pale label{margin-bottom:12px}.pale select{font-size:15px}.pale input{margin:0}.pale button{min-height:37px;font-size:14px}.scroll{max-width:100%}.row{align-items:baseline}.card summary{color:#175449}.track{overflow:hidden}#company,#year{font-size:16px}#detail h3{margin-top:0}.stats{grid-template-columns:repeat(3,1fr)}.metric-row strong{letter-spacing:-.03em}.hint{color:#6b625d;font-size:13px}.labgrid>div{min-width:0}#price{color:#a63f24}output{color:#06685c}.card{box-shadow:0 3px 10px #123e3904}.intro{font-size:17px}table tr:hover td{background:#eef1e8}
+@media(max-width:680px){.hero{padding:18px}.hero .split{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero .split div+div{padding-left:12px}.hero .num{font-size:clamp(23px,6.7vw,32px)}.hero small{font-size:10px;letter-spacing:.4px}.hero .muted{font-size:13px}.labgrid{grid-template-columns:1fr;gap:6px}.metric-row strong{font-size:34px}.metric-row{gap:4px 10px}.tab{margin-bottom:11px}.row button{font-size:14px}#score small{letter-spacing:0}#score .num{font-size:23px}.num{white-space:nowrap}h1{font-size:clamp(35px,9vw,54px)}.chart{margin:12px 0}}
+</style>
+<main><header><span>Neural investing &nbsp; / &nbsp; 04</span><span>2015–25 · Historical replay</span></header>
+<h1>What would justify the price?</h1>
+<p class="lead">We simulated 4,096 futures per stock to see how often operating cash flows could support its price. Higher-ranked stocks beat lower-ranked ones on average. <strong>Neither sample passed the reliability test.</strong></p>
+<section class="hero"><div class="split"><div><small>13F holdings</small><span class="num">+13.48 pp</span><span class="muted">8 wins in 11 years</span></div><div><small>Dow members</small><span class="num">+3.28 pp</span><span class="muted">6 wins in 11 years</span></div></div><p class="muted">Average annual return of the highest third minus the lowest third, after costs. Both portfolios are long only.</p></section>
+<noscript><p>Open in a JavaScript-enabled browser to run the historical simulator. The strongest 13F group compounded at 23.22% per year versus 15.26% for all eligible holdings. The strongest Dow group returned 11.20% versus 11.86% for all eligible members. Both samples have just 11 overlapping calendar years. The 13F managers were selected retrospectively.</p><style>.interactive{display:none}</style></noscript>
+<div class="interactive">
+<div class="tab"><button id="primary" class="on">13F holdings · 220</button><button id="dow">Dow members · 330</button></div>
+<section class="card"><div class="row"><b class="label" id="subtitle"></b><span class="chip">Research only</span></div>
+<div id="chart" class="chart"></div><div id="reading"></div>
+<details><summary>Inspect all annual returns</summary><div id="annual"></div></details>
+</section>
+<h2>Explore the price hurdle</h2>
+<p id="eg"></p>
+<section class="card" id="lab">
+<div class="split"><label>Holding year<select id="year"></select></label><label>Company and rank<select id="company"></select></label></div>
+<div id="identity"></div>
+<div id="detail">
+<div class="labgrid"><div>
+<div class="metric-row"><strong id="prob"></strong><span>of paths support the price</span></div>
+<div id="curve" class="chart"></div>
+<div class="legend"><span>Lower price</span><span>Higher price</span></div>
+<p class="muted">The curve shows how often discounted business value exceeds enterprise value at each price. It does not predict the chance of a positive stock return.</p></div>
+<div class="pale">
+<label>Test price <output id="price"></output><input id="spot" type="range" min="40" max="200" value="100" step="2"></label>
+<label>Discount rate<select id="wacc"><option value="0">−1.5 percentage points</option><option value="1">Historical base</option><option value="2">+1.5 percentage points</option></select></label>
+<label>Sales growth for 3 years<output id="grow"></output><input type="range" id="g" min="-30" max="70" step="0.01"></label>
+<div id="need"></div>
+<p class="muted">The growth slider changes the required margin below the curve. The probability calculation retains all simulated growth rates.</p><button id="reset">Reset scenario</button></div></div>
+<div id="dist"></div><details><summary>Capital allocation and share changes</summary><div id="alloc"></div></details>
+</div>
+<details id="outcome"><summary>Reveal subsequent results</summary><div id="after"></div></details>
+<details><summary>Check the evidence and assumptions</summary><div id="sources"></div></details>
+</section>
+<details><summary>All positions in the selected year</summary><div id="cohort"></div></details>
+<h2>How reliable were the forecasts?</h2>
+<section id="calibration" class="card"></section>
+<details><summary>Inspect the rolling margin adjustment</summary><div id="roll"></div></details>
+<details><summary>Compare forecast errors and simple baselines</summary><div id="loss"></div></details>
+<h2>What drove the returns?</h2>
+<section id="risk" class="card"></section>
+<details><summary>Returns by modeled probability</summary><div id="bins"></div></details>
+<details><summary>Test the original acceptance criteria</summary><div id="gates"></div></details>
+<h2>Can a tiny network replace simulation?</h2>
+<section class="card" id="neural"></section>
+<h2>Sample and evidence</h2>
+<section class="card" id="coverage"></section>
+</div>
+<details><summary>Historical membership and timing</summary>
+<p>The 13F roster comprises 24 manager filing identifiers chosen in retrospect. For 220 of 264 manager-years we found usable Q3 originals by December 20. We checked 59 initial gaps against SEC submissions. Fifteen contained usable filings, one had only a placeholder and 43 had no qualifying original.</p>
+<p>Each manager votes once per positive share position among their ten largest long positions. Options and principal amounts are excluded. Rank by votes, then sum of 11 minus rank, then CUSIP. Take the first 20 distinct issuer prefixes each year. These filings capture a portion of each manager’s exposure.</p>
+<p>The other sample uses all 30 Dow members at each cutoff, including companies removed later. Changes come from dated index notices. The Dow portfolios here use equal weights. Neither sample requires companies to survive the holding period. The two samples share 37 scored issuer-years and all 11 calendar years. Earlier results were visible when designing this experiment. Even the 2023–25 comparison is retrospective.</p>
+<div id="members"></div></details>
+<details><summary>From reported earnings to simulated value</summary>
+<p>Start with the latest trailing revenue, year-over-year growth, operating margin, shares and enterprise bridge available by December 20. A missing cash, debt or minority component defaults to zero. Combine spot capitalization with debt and minority claims less cash and short-term investments. Share counts can use weighted averages or class-equivalent proxies. Some year-to-date comparisons cross acquisitions or changes in reporting scope.</p>
+<p>Use up to five filed annual reports per company. The growth estimate combines 40% latest growth, 40% median historical growth and 20% of a 5% prior, with limits on extremes. The year-three margin blends 55% current, 35% company history and 10% broad peer margins. Annual variation sets the uncertainty. We combine paired historical three-year growth and margin changes with correlated normal shocks. These are judgmental scenario weights, not measured market beliefs.</p>
+<p>We estimate sales per dollar of capital from revenue divided by book equity plus debt minus cash, shrinking toward the peer median. Changes in after-tax operating profit relative to positive incremental capital inform growth persistence and mature returns. When evidence is sparse we use operating margin and turnover as a proxy. Growth stays constant for three years and then fades toward 2.5% at a simulated half-life. The margin moves linearly to year three and stays there.</p>
+<p>Free cash flow equals operating income after 23% tax on positive profit, less positive incremental sales divided by simulated turnover. Year-ten terminal value uses next year’s nonnegative after-tax operating income, the fraction reinvested at the simulated mature return on capital and perpetual growth of 2.5%. The discount rate centers on the latest vintage 10-year Treasury yield plus an assumed 5.5 points, with 1.1 points of standard deviation. The model omits an explicit bankruptcy process and treats extreme distress and negative equity values approximately.</p>
+<p>The base score counts paths where enterprise value exceeds spot EV. Ties use median modeled EV divided by spot EV, then the historical key. Values per share floor the residual equity at zero. Equity forecasts use a static net debt bridge. Stock pay remains expensed. Distributions and dilution appear separately to avoid counting the same cost twice.</p></details>
+<details><summary>Prices, exits and limitations</summary>
+<p>At each December cutoff, we use reported data and a contemporaneous price. Some signals use an earlier available trading day. Buy at the last December close and sell at the following December close. Charge 10 basis points per side each year to every portfolio, including benchmarks. The 50 bp test mechanically scales spreads. We do not model short borrow, taxes, market impact or foreign exchange. Idle cash earns zero.</p>
+<p>Yahoo Finance adjusted prices provide most total returns. SEC failures-to-deliver reference prices, State Street 13F year-end marks, CompaniesMarketCap, ETFreplay and issuer filings fill gaps. We retained corporate actions including old Caesars, Allergan, Charter, DuPont and the Chemours spin-off. Some dividend reinvestments use approximations.</p>
+<p>Altaba paid $51.50 per share in 2019. We used the cash floor for its unquoted claim. Marking the remaining claim at its $23.21 reported net asset value would add 2.00 points to that year’s full 13F benchmark. It cannot change the ranked spread. <a href="https://www.sec.gov/Archives/edgar/data/1011006/000119312521025849/d109455dncsr.htm">Altaba annual report</a>.</p></details>
+<footer>Neural Investing Engine · 25 December 2026 · Historical research. No live trading.</footer></main>
+<script>
+const data=$$DATA$$;
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).innerHTML=v;
+const pct=(v,n=1)=>v==null?'—':(100*v).toFixed(n)+'%',pp=(v,n=2)=>v==null?'—':(v>0?'+':'')+(100*v).toFixed(n)+' pp',money=v=>v==null?'—':'$'+v.toLocaleString('en-US',{maximumFractionDigits:2}),tone=v=>v<0?'neg':'pos',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function table(h,r,wrap=false){return '<div class="scroll"><table class="'+(wrap?'wrap':'')+'"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const metric=(k,v)=>'<div><small>'+k+'</small><span class="num">'+v+'</span></div>',link=(url,desc)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(desc)+'</a>',val=(r)=>r.implied==null?'—':(r.root==='above'?'>':r.root==='below'?'<':'')+pct(r.implied), opt=(v,s)=>'<option value="'+v+'">'+esc(s)+'</option>';
+let mode,d,r,cohort;
+const pc=v=>pct(v,2),points=v=>(v*100).toFixed(2),par=s=>'<p>'+s+'</p>',small=s=>'<p class="muted">'+s+'</p>',sum=(a,k)=>a.reduce((s,x)=>s+x[k],0),avg=(a,k)=>sum(a,k)/a.length;
+function show(s){
+ mode=s;d=data[s];const p=s==='primary',a=d.stats,x=a.spread,e=d.stress,c=d.cagr;
+ for(let k of ['primary','dow']){$(k).classList.toggle('on',k===s);$(k).setAttribute('aria-pressed',String(k===s))}
+ put('subtitle',p?'Institutional holdings':'Historical Dow members');
+ put('chart',d.annual.map(z=>'<div class="barrow '+(z.year===2023?'reserve':'')+'"><span>'+z.year+'</span><div class="track"><i class="'+(z.spread<0?'down':'')+'" style="left:'+(50+Math.min(z.spread*133,0))+'%;width:'+Math.abs(z.spread*133)+'%"></i></div><span class="'+tone(z.spread)+'">'+pp(z.spread,1)+'</span></div>').join(''));
+ put('reading',small('Annual differences in percentage points. The dashed line marks 2023–25. The two-sided sign test gave p = '+x.sign.toFixed(3)+'.')+'<p class="callout">'+(p?'The top third compounded at <b>'+pc(c.hi)+'</b> per year against '+pc(c.eligible)+' for all eligible stocks. Removing Meta and reranking reduced the average annual spread to '+pp(d.omissions['1326801'].mean)+'.':'The top third compounded at <b>'+pc(c.hi)+'</b> per year, trailing all eligible stocks at '+pc(c.eligible)+'. The positive spread mainly reflects the bottom third’s weaker returns.')+'</p>');
+ put('annual',table(['Year','Ranked','Per side','High','Low','Spread','Eligible','Full','SPY'],d.annual.map(z=>[z.year,z.n,z.k,pct(z.hi),pct(z.lo),pp(z.spread),pct(z.eligible),pct(z.universe),pct(z.spy)]))+table(['Portfolio','Compound annual return'],[['hi','Highest third'],['lo','Lowest third'],['eligible','All ranked'],['universe','Full sample'],['spy','SPY']].map(([k,l])=>[l,pc(c[k])]))+small('Full sample retains all positions. The 2019 all-13F benchmark uses the Altaba cash floor. Idle cash earned 0%.'));
+ put('eg',p?'In December 2022, Meta’s price looked supportable even if margins fell. One year later its share price had nearly tripled from the earlier signal date. Change the price or discount rate to see what the model required.':'In December 2022, the previous model assumed Walmart would reach a 10.7% operating margin. The new simulation put the median near 5.5%. Explore how much margin the price required.');
+ let z=d.calibration,wide=d.extra,b=wide.metrics;
+ put('calibration',par('A well-calibrated 80% interval should contain about four of every five outcomes. The margin forecasts missed more often.')+table(['Three-year metric','Matched / due','Inside 80%'],[['g','Sales CAGR'],['m','EBIT margin']].map(([k,t])=>[t,z[k].n+' / '+z[k].due,pct(z[k].coverage)]))+
+ small('Matched fiscal periods through 2025. Overlapping three-year windows and missing post-deal statements limit inference. Both outcomes fell inside their respective intervals in '+z.joint.inside+' of '+z.joint.n+' matched cases.')+
+ '<hr><h3>Can past errors improve the range?</h3>'+par('For '+wide.n+' later margin observations, widening the range with previously observed errors increased coverage from <b>'+pct(b.cover)+'</b> to <b>'+pct(b.newCover)+'</b>. Average width increased from '+points(b.width)+' to '+points(b.newWidth)+' percentage points.')+small('This additional test leaves the original rankings unchanged. It measures how often the margin range contained the realized margin.'));
+ put('roll',par('For each year, we used at least 20 known errors from cohorts four or more years older. We scaled the distance from the median by the empirical 80th percentile of past standardized misses, with a finite-sample rank correction. All other draws stayed fixed.')+
+ table(['Year','Past errors','Width factor','Base spread','Wider spread'],wide.yearly.map(q=>[q.year,q.n,q.mult.toFixed(2)+'×',pp(q.original),pp(q.adjusted)]))+
+ par('The six-year mean spread changed from '+pp(avg(wide.yearly,'original'))+' to '+pp(avg(wide.yearly,'adjusted'))+'. The 80% interval score fell from '+points(b.loss)+' to '+points(b.newLoss)+' points. Lower scores reward narrower ranges and penalize misses.')+small('Forecast coverage uses 2020–23 holding cohorts. The return test also includes 2024 and 2025, whose three-year operating outcomes were still incomplete.'));
+ put('loss',table(['Metric','Model CRPS','Simple CRPS','Model MAE','Simple MAE'],[['g','Growth'],['m','Margin']].map(([k,l])=>[l,...['crps','simple','mae','simpleMAE'].map(t=>points(z[k][t]))]))+small('Errors in percentage points. Lower is better. CRPS scores the whole distribution. MAE measures the median forecast’s absolute error. The simple model shrinks growth halfway to 5%, bounded at −10% and 35%, and keeps the margin unchanged. Its growth and margin standard deviations are 10 and 7 points.')+par(p?'Rivian’s starting operating margin was −716%. Excluding that one observation narrows the margin CRPS advantage to roughly 0.4 points. The extreme loss makes the unchanged-margin baseline unusually weak.':'The simple margin forecast beat the probabilistic model in this sample. The growth distribution scored slightly better than the simple baseline.'));
+ let v=e.tests;
+ put('risk',table(['Ranking or sensitivity','Mean spread','Wins'],[[x,'Full simulation'],[a.center,'Central scenario only'],[a.same,'Simulation on G03 names'],[a.prior,'Original G03 on same names'],[a.yld,'Sales yield'],[a.growth,'Trailing sales growth'],[v.margin,'Operating margin alone'],[v.yieldEBIT,'EBIT / EV'],[a.down,'Discount rate −1.5 pp'],[a.up,'Discount rate +1.5 pp'],[a.cost,'50 bp each side'],[v.fixed,'10% rate center'],[v.isolated,'Own sample history only'],[v.noOverlap,'Remove shared stock-years'],[v.winnerCap,'Cap stock gains at 100%'],[v.exNegative,'Positive EBIT only']].map(([q,l])=>[l,pp(q.mean),q.wins+'/'+q.n]),true)+
+ par('Mean spread in 2015–22 was '+pp(a.early.mean)+' and in 2023–25 was '+pp(a.later.mean)+'. Dropping one year at a time gives '+pp(d.loo[0])+' to '+pp(d.loo[1])+'.')+
+ small('Across eight additional random seeds the mean ranged from '+pp(Math.min(...e.seedMeans))+' to '+pp(Math.max(...e.seedMeans))+'. The top third retained '+pct(e.intersection)+' of its names on average. These reruns measure simulation noise. They add no new market history.'));
+ put('bins',table(['Score','Count','Mean net','vs eligible','Positive'],d.bins.map(q=>[Math.round(q.low*100)+'–'+Math.round(100*q.low+20)+'%',q.n,pct(q.avg),pp(q.relative),pct(q.win)]))+par((p?'32 of 56':'26 of 61')+' top-third positions had scores below 50%. In both 2024 and 2025 every score was below 50%. Relative rank alone cannot establish that a stock was cheap.')+small('Pooled stock-year returns, net of fees, and average difference from that year’s eligible portfolio. Each score is a valuation scenario frequency.'));
+ put('gates',table(['Criterion','Result'],Object.entries(d.checks).map(([k,v])=>[esc(k),v?'PASS':'FAIL']).concat([['Growth coverage 70–90%','PASS'],['Margin coverage 70–90%','FAIL'],['Prospective performance','UNVERIFIED']]),true)+small('Both samples must pass. The sign test assumes independent annual signs. The repeated holdings, shared years and earlier examination of these data weaken that assumption.'));
+ put('coverage',par('<b>'+d.rows.length+' of '+(d.rows.length+d.excluded.length)+' stock-years ranked.</b> The rest remain in the full portfolio.')+table(['Exclusion','Count'],Object.entries(d.counts).map(([k,v])=>[esc(k.replace('ebit','EBIT')),v]),true)+small('The simulation covers 335 distinct issuer-years. Both samples contribute previously observed companies to the historical peer pool. The own-sample sensitivity rebuilds this pool separately. No forward outcome is required to rank a stock.')+par('A separate review reproduced all 372 scenario frequencies and 22 annual spreads. We checked 4,951 underlying filing inputs for ranked positions against their cutoff dates.'));
+ put('year',d.annual.map(z=>opt(z.year,z.year+'  ·  Dec '+(z.year-1)+' signal')).join(''));$('year').value='2023';changeYear(p?'META':'WMT')
+}
+function changeYear(t){
+ cohort=d.rows.concat(d.excluded).filter(r=>r.year===+$('year').value).sort((a,b)=>(a.rank||999)-(b.rank||999));
+ put('company',cohort.map(r=>opt(r.key,r.ticker+'  ·  '+(r.rank?'#'+r.rank+' '+r.bucket:'Unranked'))).join(''));
+ if(t)$('company').value=cohort.find(r=>r.ticker===t).key;
+ put('cohort',table(['Name','Rank','Score','Price','Median value','Gross return'],cohort.map(r=>['<button class="mini" data-key="'+r.key+'">'+r.ticker+'</button>',r.rank||'—',pct(r.p),money(r.spot),money(r.value?.[1]),pct(r.factor-1)]))+small('Choose a symbol to inspect its evidence. Dollar values use share units at formation. Some labels are successor tickers.'));
+ $('cohort').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('company').value=b.dataset.key;choose();$('lab').scrollIntoView()});choose()
+}
+function choose(){
+ r=cohort.find(x=>x.key===$('company').value);
+ $('outcome').open=false;$('detail').hidden=!r.rank;
+ put('identity','<h3>'+esc(r.name||r.ticker)+' · '+money(r.spot)+'</h3>'+small(r.date+' · '+(r.rank?'Original score '+pc(r.p)+' · '+r.bucket+' third':'Unranked · '+r.reason)));
+ if(r.rank){
+  reset();
+  let q=r.quantiles;
+  put('dist','<hr><h3>Original range of outcomes</h3>'+table(['Metric','10th','Median','90th'],[['Value per share',...r.value.map(money)],...[['3-year sales CAGR',0],['Year-three margin',1],['Sales / capital',2],['Growth half-life',3],['Discount rate',4],['Mature ROIC',5]].map(([l,i])=>[l,...q[i].map(u=>i===2?u.toFixed(2)+'×':i===3?u.toFixed(1)+' y':pct(u))])])+small('Percentiles of 4,096 paths. The original model inputs and portfolio ranks stay fixed as you explore.'));
+  let labels={netShares:'Share count change',dividends:'Dividends / sales',buybacks:'Buybacks / sales',capex:'Capex / sales',acquisitions:'Acquisitions / sales',sbc:'Stock pay / sales'};
+  put('alloc',table(['Annual history','N','10th','Median','90th'],Object.entries(r.alloc).map(([k,a])=>[labels[k],a[0],...a.slice(1).map(u=>pct(u))]))+small('Empirical distributions from the last five available annual filings at most. Share changes use comparable shares in the same filing. Missing tags are excluded. Single observations provide no range. These diagnostics do not adjust the valuation twice.'));
+ }
+ put('after',par('One-year gross return <b>'+pc(r.factor-1)+'</b>. '+(r.gActual!=null?'Sales grew '+pct(r.gActual)+' a year through '+r.future3_end+'. '+(r.mActual!=null?'Operating margin reached '+pct(r.mActual)+'.':''):'No matched three-year forecast test.'))+small(esc(r.marketNote)));
+ let rates=data.rates[r.year-2015];
+ put('sources',small('USD millions except price. Shares in millions. Quote on '+r.date+'.')+table(['Item','Value'],[['Statement date',r.end||'—'],['Latest filing',r.filed||'—'],['Trailing sales',money(r.sales)],['Operating profit',money(r.ebit)],['Shares',r.shares?.toFixed(2)||'—'],['Value of equity',money(r.cap)],['Debt',money(r.debt)],['Minority interests',money(r.minority)],['Cash and investments',money(r.cash)],['Enterprise value',money(r.ev)],['10-year Treasury · '+rates.date,rates.value.toFixed(2)+'%']],true)+
+ (r.rank?par(r.turnN+' historical turnover observations and '+r.incrN+' usable incremental return comparisons. '+r.pairN+' historical growth and margin pairs informed the shocks.')+small('Annual filings '+r.annual.map(id=>{let [end,date,url]=data.ann[id];return link(url,date)}).join(' · ')):'')+small(esc(r.notes.join('. ')))+par([...new Set(r.urls)].map((u,i)=>link(u,(i+1)+' · '+new URL(u).hostname)).join('<br>'))+(r.managers?'<b>Top-ten votes · '+r.cusip+'</b><ul>'+r.managers.map(m=>'<li>'+link(data.links[(r.year-1)+'-'+m],data.mgr[m])+'</li>').join('')+'</ul>':''));
+}
+function hurdle(mult,dw,G){
+ let [m,g,mt,lt,h,w,R]=r.params; w+=dw;
+ function ev(M){
+  let s=1,x=0;
+  for(let i=1;i<=10;i++){let rate=i<=3?G:.025+(G-.025)*2**(-(i-3)/h),inc=s*rate;s+=inc;let op=s*(m+(M-m)*Math.min(i/3,1));x+=(op-.23*Math.max(0,op)-Math.max(0,inc)/Math.exp(lt))/(1+w)**i}
+  return x+s*1.025*Math.max(0,M)*.77*(1-.025/R)/(w-.025)/(1+w)**10
+ }
+ let spot=(r.cap*mult+r.debtNet)/r.sales,l=-.5,u=1;
+ if(ev(l)>spot||ev(u)<spot)return null;
+ for(let i=0;i<42;i++){let b=(l+u)/2;if(ev(b)>spot)u=b;else l=b}return (l+u)/2;
+}
+function calc(original=false){
+ let mult=+$('spot').value/100,k=+$('wacc').value,g=original?r.params[1]:+$('g').value/100,idx=(+$('spot').value-40)/2;
+ let v=r.curves[k],q=v[idx]/4096,dw=(k-1)*.015;let need=hurdle(mult,dw,g);
+ put('grow',pc(g));put('price',money(r.spot*mult));put('prob',pc(q));
+ put('need','<b>Required year-three margin</b><br><span style="font:30px Georgia">'+(need==null?'Outside range':pc(need))+'</span>'+small('Central discount rate '+pc(r.params[5]+dw)+'. Other inputs at their centers. Margin search spans −50% to 100%.'));
+ const X=i=>42+i*5.2,Y=u=>15+159*(1-u/4096);
+ let path=v.map((u,i)=>(i?'L':'M')+X(i)+','+Y(u)).join(' ');
+ let svg='<svg role="img" aria-label="Fraction of scenarios supporting the selected share price" viewBox="0 0 480 210" xmlns="http://www.w3.org/2000/svg"><g font-family="system-ui" font-size="13" fill="#46635d">';
+ for(let p of [0,.5,1])svg+='<path stroke="#d4dfd4" d="M42 '+Y(p*4096)+'H458"/><text x="35" y="'+(Y(p*4096)+4)+'" text-anchor="end">'+p*100+'%</text>';
+ svg+='<path fill="#107969" opacity=".105" d="'+path+' L458 174 H42Z"/><path d="'+path+'" stroke="#0c7767" fill="none" stroke-width="3"/>';
+ for(let i of [0,30,55,80])svg+='<text x="'+X(i)+'" y="196" text-anchor="middle">'+(40+i*2)+'%</text>';
+ svg+='<path stroke="#829992" stroke-dasharray="4 4" d="M'+X(30)+' 15 V174"/><path stroke="#ac482c" d="M'+X(idx)+' 15 V174"/><circle fill="#ac482c" stroke="white" stroke-width="2" r="6" cx="'+X(idx)+'" cy="'+Y(v[idx])+'"/></g></svg>';
+ put('curve',svg+small('Price as a percentage of the historical quote. The dashed marker is 100%.'));
+}
+function reset(){$('spot').value=100;$('wacc').value=1;$('g').value=r.params[1]*100;calc(true)}
+$('primary').onclick=()=>show('primary');$('dow').onclick=()=>show('dow');$('year').onchange=()=>changeYear();$('company').onchange=choose;
+for(let id of ['spot','wacc','g'])$(id).oninput=()=>calc();
+$('reset').onclick=reset;
+let nn=data.neural,z=data.speed;
+put('neural','<b class="label">Keep the exact simulation</b>'+par('The 360-parameter network estimated probabilities more accurately than ridge regression, but selected only 30 of the same 35 top-third positions. That missed the 90% agreement requirement.')+
+table(['2023–25 test','Mean error','95th error','Match'],['neural','ridge'].map(k=>[k==='neural'?'Neural':'Ridge',points(nn[k].mae)+' pp',points(nn[k].p95)+' pp',pct(nn[k].overlap)]))+
+small('Errors measure distance from the simulator across 96 unique issuer-years. Rank agreement counts each annual portfolio separately. Training used 239 earlier issuer-years and no stock returns.')+
+'<details><summary>Speed and training details</summary>'+par('Each model approximates 63 valuation quantiles with six learned components. We fit on 2015–20, chose parameters using 2021–22, then refit through 2022. The network has 16 tanh units and a linear shortcut. Optimization reached the 600-iteration limit.')+
+table(['96 prices per batch','Median μs'],[['cached','Sorted exact lookup'],['direct','Count all stored paths'],['neural','Neural inference'],['ridge','Ridge inference']].map(([k,l])=>[l,z[k].median_us.toFixed(1)]))+
+small('One CPU environment. Lookup excludes initial simulation and sorting. Inference excludes training. The exact cache holds about 3 MiB for this batch. The benchmark concerns refreshing prices with fixed company assumptions.')+'</details>');
+put('members',par(link('https://financeapis.dev/','financeapis.dev')+' · '+link('https://formthirteen.com/','FormThirteen')+' · '+link('https://fred.stlouisfed.org/series/DGS10','Treasury data')+' · '+link(data.changes.initial_change_source,'Dow starting membership'))+par('We reused 157 financeapis.dev and 48 FormThirteen snapshots plus 15 original filings. A fresh comparison matched all 23 positive Altimeter Q3 2024 share positions across the two providers. They share upstream SEC data. We retrieved eleven historical December Treasury vintages through financeapis.dev.')+
+ table(['Effective date','Dow additions','Exits'],data.changes.change_log.map(x=>[link(x.source,x.date),x.add.join(', '),x.remove.join(', ')])));
+show('primary');
+</script></html>

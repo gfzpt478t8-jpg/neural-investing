@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What did the price assume? · Neural Investing 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163134;background:#f7f6f1;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1000px;margin:auto;padding:28px 24px 80px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #acc0b6;padding:0 0 16px}header,th,small,.kicker,label{font:600 11px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.07;letter-spacing:-.03em}h1{font-size:clamp(39px,6.7vw,72px);max-width:740px;margin:36px 0 18px}h2{font-size:34px;margin:42px 0 15px}h3{font-size:27px;margin:20px 0 8px}p{margin:10px 0 17px;max-width:78ch}.lead{color:#3f605f;font-size:19px}.box{background:#103638;color:#fff;border-radius:12px;padding:26px;margin:26px 0 16px}.box p{color:#d5e5e1}.box small,.box label,.box .kicker{color:#bad6cd}.box a{color:#c6f7ba}.cols,.tri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.tri{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{font:39px Georgia,serif;color:#c4f4b7;letter-spacing:-1px;margin:5px 0}label{display:block}input,select,button{font-size:16px;border:1px solid #6f918e;background:#194648;color:white;border-radius:5px;padding:9px 10px;max-width:100%}input,select{width:100%;margin-top:5px}input[type=range]{accent-color:#c4f4b7;height:30px;padding:0}button,select,summary,input[type=range]{cursor:pointer}button{padding:9px 16px;font-size:14px}button:hover{background:#306865}.rule,details{border-top:1px solid #aebfb7;padding:15px 0}summary{font-weight:600}.box .rule,.box details{border-color:#48706f}.box .rule{margin-top:10px}.box details{padding-bottom:0}.box details[open]{padding-bottom:14px}.note,.box p{font-size:14px}.hint{background:#e5eee4;padding:18px;border-left:3px solid #177164}.alert{border-left:3px solid #ad542f;padding:0 14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;border-bottom:1px solid #d1d9d3;padding:10px 5px;white-space:nowrap}th{letter-spacing:.3px;color:#56706b}td:first-child,th:first-child{text-align:left;padding-left:0}tr:last-child td{border:0}.box td,.box th{border-color:#446c6d;color:#e3f0e9}tbody tr:nth-child(even){background:#6185790c}a{color:#096059}td button{font-size:14px;text-decoration:underline;border:0;background:transparent;color:#075e53;padding:3px 0}td button:hover{background:#d6e8d8}.scroll{overflow:auto}.tag{color:#cb713b}.who{font-size:21px;font-weight:600}.mini{font-size:13px;color:#405957}output{color:white;float:right}.axis{background:#2b5354;height:9px;margin:7px 0 15px}.axis i{background:#c4f4b7;display:block;height:100%}.axis i.market{background:#efba86}#watch{max-width:100%;font-size:15px}.flag{color:#ffd096}
+@media(max-width:650px){main{padding:18px 15px 55px}.box{padding:18px}.cols,.tri{grid-template-columns:1fr;gap:10px}.dials{grid-template-columns:1fr 1fr}.dials label:last-child{grid-column:span 2}th{font-size:10px}td,th{padding:9px 4px}table{font-size:13px}.metric{font-size:33px}.lead{font-size:17px}header{font-size:10px}.box .kicker{font-size:10px}.box .row{align-items:flex-start}h2{font-size:30px}}
+</style>
+<main><header><span>Neural investing / 02</span><span>Historical replay</span></header>
+<h1>What did the price assume?</h1>
+<p class="lead">Revisit 31 holdings disclosed in 2021. For 21 businesses, compare a growth thesis with the growth needed to support the quoted price. Then reveal what happened.</p>
+<section class="box" id="lab">
+<div class="row"><span class="kicker">Reverse DCF &nbsp; / &nbsp; Dec 2021</span><button id="reset">Reset</button></div>
+<div class="cols"><label>Company<select id="ticker"></select></label><div><small id="date"></small><div class="who" id="quote"></div></div></div>
+<p id="basis"></p>
+<div class="tri dials">
+<label>Growth <output id="go"></output><input type="range" id="g" min="-10" max="90" step=".1"></label>
+<label>Margin <output id="mo"></output><input type="range" id="m" min="1" max="70" step=".1"></label>
+<label>Discount rate <output id="wo"></output><input type="range" min="6" max="16" step=".25" id="w"></label>
+</div>
+<p>Growth applies to the first five years. The operating margin reaches its target in year five. Each reverse calculation holds the other settings fixed.</p>
+<div class="cols rule"><div><small>Required annual growth</small><div id="need" class="metric"></div></div><div><small>Required operating margin</small><div id="margin" class="metric"></div></div></div>
+<div id="bars"></div>
+<div id="watch"></div>
+<p id="value"></p>
+<details><summary>Inspect the historical inputs</summary><p id="provenance"></p><div class="scroll"><table><thead><tr><th>USD millions</th><th>Sales</th><th>EBIT</th></tr></thead><tbody id="bridge"></tbody></table></div><p id="balance"></p></details>
+<details><summary>Inspect the cash flows</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Sales</th><th>EBIT</th><th>Reinvest</th><th>FCFF</th></tr></thead><tbody id="flows"></tbody></table></div><p id="terminal"></p></details>
+<details id="after"><summary>Reveal the subsequent evidence</summary><p id="reveal"></p></details>
+</section>
+<p class="mini">The two implied rates are alternative ways to explain the same price. Neither measures investor consensus. A missing solution means the trial range could not reproduce the price. All interactive calculations run locally.</p>
+<h2>How much did assumptions matter?</h2>
+<p>At a 10% discount rate and 32% mature operating margin, Meta needed 24.2% annual growth for five years to justify its $344.36 quote. The model assumed 25.3%. At a 12% discount rate the required growth rose to 31.0%, reversing the conclusion.</p>
+<div class="hint">Only Meta cleared the model’s base valuation threshold. Four other companies entered the top five because the rule required five positions. The ranking alone would have put money into businesses the model considered expensive.</div>
+<h2>Historical portfolio results</h2>
+<p>Start with every long share position in Altimeter’s <a href="https://www.sec.gov/Archives/edgar/data/1541617/000154161721000009/0001541617-21-000009-index.htm">September 2021 filing</a>, public November 15. Use prices through December 30, enter at the December 31 close, then hold without rebalancing. These are hypothetical equal-weight portfolios, independent of Altimeter’s actual weights and subsequent trades.</p>
+<div class="row"><small>Total USD return</small><label>Cost per side <select id="fee"><option value="0">0 bp</option><option value="10" selected>10 bp</option><option value="50">50 bp</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Portfolio</th><th>2022</th><th>2022–25</th><th>Annualized¹</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="mini">¹ Four-year compound annual return. An asterisk uses zero recovery for unresolved claims. The 2022 endpoints are complete. Cash earns zero. The test reinvests ordinary distributions where available and holds buyout proceeds as cash. It excludes tax, FX conversion and trade impact.</p>
+<p>The DCF basket held Meta, Booking, Zoom, Duolingo and Microsoft. The sales-to-market-cap basket held Opendoor, Peloton, Coupang, Amazon and Uber. They shared no names.</p>
+<details open><summary>What happens to the missing companies?</summary>
+<p>All 31 positions stay in the benchmark. Qualtrics shareholders received cash. MoneyLion shareholders received cash and a quoted contingent right. Opendoor’s three warrant series are included. The final economic value of Farfetch, Cazoo and 23andMe claims remains uncertain.</p>
+<label>Recovery per original dollar for each unresolved line <strong id="recoveryLabel"></strong><input type="range" min="0" max="100" step="5" value="0" id="recovery" style="accent-color:#157264"></label><p id="stress"></p>
+<p class="mini">The slider tests an assumption. Its upper limit does not establish a legal or financial cap. No unresolved line enters either top-five basket. Dropping the five companies that exited the public sample by 2025 would have made 2022 look 4.74 percentage points better.</p></details>
+<h2>Try to disprove the result</h2>
+<p>After reranking for each discount rate and margin combination, the DCF basket beat SPY over four years in five of nine cases. Replacing Booking with the next-ranked company cut the basket’s gain to 50.38%, below SPY’s 51.48%.</p>
+<div class="scroll"><table><thead><tr><th>Model variation</th><th>2022</th><th>2022–25</th></tr></thead><tbody id="ablations"></tbody></table></div>
+<p class="note">These additional tests use 10 bp per side and were designed after viewing the main result. A fixed 5% growth assumption selected Uber in place of Duolingo. It beat the more elaborate growth rule. In a separate comparison, 333 of 20,349 possible five-name baskets matched or beat the model over four years under zero recovery. The baskets overlap and the cohort was chosen retrospectively. This count cannot establish statistical significance.</p>
+<h2>Did the operating model improve?</h2>
+<p>Compare the most recent reported 12 months with the same period one year later. The next interval includes a quarter already underway at the signal date. This is a partial forecast.</p>
+<table><thead><tr><th>Median absolute error</th><th>Model</th><th>Baseline</th></tr></thead><tbody>
+<tr><td>Sales vs flat · 21</td><td>14.62%</td><td>25.03%</td></tr>
+<tr><td>Sales vs trend · 12</td><td>20.30%</td><td>27.34%</td></tr>
+<tr><td>EBIT margin · 21</td><td>12.02 pp</td><td>9.54 pp</td></tr></tbody></table>
+<p class="alert">Sales forecasts improved on two simple rules. The projected path toward mature profitability produced larger errors than carrying forward the previous margin. Test that assumption on new cohorts before investing in faster inference.</p>
+<h2>All 31 positions</h2><p>Select a ticker with a model to open the historical valuation. Percentages below show individual gross returns before portfolio costs. “Open” marks an unresolved end claim.</p>
+<div class="scroll"><table><thead><tr><th>Ticker</th><th>DCF gap</th><th>2022</th><th>2022–25</th><th>Source</th></tr></thead><tbody id="universe"></tbody></table></div>
+<details><summary>Coverage and exclusions</summary><div id="exclusions"></div>
+<p>The original AGC shares converted one-for-one into Grab before entry. Facebook trades under META today. CCCS later became CCC. The Monday.com match uses the issuer name because the filed CUSIP differed from the exchange identifier.</p>
+<p>All 31 rows matched the original SEC table. financeapis.dev supplied the 13F and matching quarterly revenue for 20 of the 21 modeled companies. Meta’s endpoint returned errors, so its sales came directly from EDGAR. SEC company facts and filings supply operating profit, debt, liquid assets, minority interests and cover-page shares. Nine pre-IPO fiscal years required original prospectuses or reports. Prices and distributions come from historical market data, SEC price records and transaction documents. The source bundle contains the observations and URLs.</p>
+</details>
+<details><summary>Valuation policy and verification</summary>
+<p>Use a 50/50 blend of the reported year-to-date growth rate and 5%, bounded from −10% to 35%. Hold the estimate for five years and fade toward 2.5% by year ten. The GAAP operating margin converges to a manually assumed sector or company target over five years. The model deducts 23% tax on positive EBIT, gives no credit for losses and invests positive incremental sales divided by the sales-to-capital ratio. The terminal period assumes 12% return on new capital. Growth is searched between −20% and 100%, margin between 0% and 80%.</p>
+<p>Equity equals discounted operating cash flows plus selected financial assets less identified borrowings, finance leases and minority claims. Reported cover shares are basic, with no explicit option or future dilution model. Between-report events can make these inputs stale. The later capitalization cross-check differed by more than 5% for Peloton, Qualtrics and 23andMe. Changing share counts alone left both top-five baskets unchanged. Partial acquisition or equity-offering adjustments would also need the matching cash and earnings bridge.</p>
+<p>A separate implementation reconstructed the base reverse solutions. The lead finished the comparison and checked the warrant distribution. All 96 solutions across the three benchmark discount rates repriced within 0.01% of equity value. Thirty portfolio checks reconciled. The independent blind review was interrupted by a usage limit. This single fund and date cannot establish generalizable returns. No trades were executed.</p></details>
+</main>
+<script>
+const data=/*DATA*/;
+const $=s=>document.getElementById(s),pct=x=>(x*100).toFixed(2)+'%',usd=x=>'$'+x.toFixed(2),n=x=>x.toLocaleString('en-US',{maximumFractionDigits:1}),pp=x=>(x*100).toFixed(1)+' pp';
+const row=(...values)=>'<tr>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const link=(url,txt)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+txt+'</a>';
+const {panel,study,ret,valuations,robust}=data;
+$('ticker').innerHTML=Object.keys(panel).sort().map(s=>'<option>'+s+'</option>').join('');
+function value(x,g,m,w,detail=false){
+ let rev=x.sales,pv=0,flows=[];
+ for(let i=1;i<=10;i++){
+ const delta=rev*(g+(.025-g)*Math.max(0,i-5)/5);rev+=delta;
+ const op=rev*(x.m0+(m-x.m0)*Math.min(1,i/5)),inv=Math.max(0,delta)/x.turn;
+ const cash=op-.23*Math.max(0,op)-inv;pv+=cash/(1+w)**i;
+ if(detail)flows.push([i,n(rev),n(op),n(inv),n(cash)]);
+ }
+ let tv=rev*1.025*m*.77*(1-.025/.12)/(w-.025)/(1+w)**10;
+ return detail?{ev:pv+tv,tv,pv,flows}:pv+tv
+}
+function solve(fn,lo,hi){
+ let a=lo,fa=fn(a),ans=[];
+ for(let i=1;i<=480;i++){
+ let b=lo+(hi-lo)*i/480,fb=fn(b);
+ if(fa*fb<=0){
+ let l=a,h=b;for(let j=0;j<48;j++){let m=(l+h)/2;if(fn(l)*fn(m)<=0)h=m;else l=m}
+ if(!ans.length||Math.abs(ans[ans.length-1]-h)>1e-8)ans.push(h);
+ }a=b;fa=fb
+ }return ans
+}
+let precise={};
+function reset(s){
+ $('ticker').value=s;const x=panel[s];precise={g:x.g,m:x.margin,w:.10};
+ for(const k of ['g','m','w'])$(k).value=100*precise[k];
+ $('after').open=false;draw()
+}
+function draw(){
+ const s=$('ticker').value,x=panel[s],{g,m,w}=precise;
+ const a=solve(z=>value(x,z,m,w)-x.ev,-.2,1),b=solve(z=>value(x,g,z,w)-x.ev,0,.8);
+ const f=value(x,g,m,w,true),equity=f.ev-x.net;
+ for(const k of ['g','m','w'])$(k+'o').textContent=pct(precise[k]);
+ $('date').textContent=x.date+' close';$('quote').textContent=usd(x.price)+' per share';
+ $('basis').textContent=data.names[s]+' · trailing sales $'+n(x.sales)+'m · operating margin '+pct(x.m0);
+ $('need').textContent=a.map(pct).join(' / ')||'No solution';$('margin').textContent=b.map(pct).join(' / ')||'No solution';
+ $('bars').innerHTML=a.length===1&&g>=0&&a[0]>=0?[[g,'Your growth estimate',''],[a[0],'Required by price','market']].map(([z,label,cls])=>'<div class="row"><small>'+label+'</small><small>'+pct(z)+'</small></div><div class="axis"><i class="'+cls+'" style="width:'+100*z/Math.max(.1,g,a[0])+'%"></i></div>').join(''):'';
+ $('watch').textContent=a.length===1?'Your estimate is '+pp(Math.abs(g-a[0]))+(g>=a[0]?' above':' below')+' the price-implied rate. If the five-year sales path moves through '+pct(a[0])+', revisit the thesis at this margin and discount rate.':(a.length?'Multiple growth paths fit. Review the investment needed for growth.':'No growth solution in range. Review margins, reinvestment and the cost of capital.');
+ $('value').textContent=equity<=0?'Discounted cash flows leave no positive residual for common equity.':('Model value '+usd(equity/x.shares)+' per share · '+pct(equity/x.cap-1)+' versus the quote.');
+ $('provenance').innerHTML=x.source+' · '+link(x.url,'Filing dated '+x.filed)+' · '+link(data.prices[s].sources[0],'Price source')+'. The most recent period ended '+x.period+'.';
+ $('bridge').innerHTML=['Prior fiscal year','+ Current YTD','− Prior YTD'].map((k,i)=>row(k,n(x.pieces.sales[i].value),n(x.pieces.ebit[i].value))).join('')+row('Trailing 12 months',n(x.sales),n(x.sales*x.m0));
+ const z=data.balances[s],sum=vs=>vs.reduce((a,b)=>a+b,0);
+ $('balance').textContent='USD millions. Equity '+n(x.cap)+' on '+n(x.shares)+' million shares, plus debt '+n(sum(z.debt))+' and minority claims '+n(z.minority)+', less cash and investments '+n(sum(z.cash_investments))+' gives enterprise value '+n(x.ev)+'. '+(Math.abs(data.diagnostic.share_drift[s])>.05?'Caution. The share-count cross-check differed by over 5%.':'');
+ $('flows').innerHTML=f.flows.map(v=>row(...v)).join('');
+ $('terminal').textContent='USD millions. Discounted first decade '+n(f.pv)+', discounted terminal value '+n(f.tv)+'. Incremental sales per dollar invested $'+x.turn.toFixed(2)+'.';
+ $('reveal').textContent='Next reported 12-month sales grew '+pct(data.future[s].realized)+' and the operating margin reached '+pct(robust.ebit[s].actual)+'. Your year-one estimates are '+pct(g)+' and '+pct(.8*x.m0+.2*m)+'. A single year cannot settle the five-year thesis. The 2022 gross stock return was '+pct(ret[s].factor2022-1)+'.';
+}
+for(const k of ['g','m','w'])$(k).oninput=()=>{precise[k]=+$(k).value/100;draw()};
+$('ticker').onchange=()=>reset($('ticker').value);$('reset').onclick=()=>reset($('ticker').value);reset('META');
+function results(){
+ const fee=$('fee').value;
+ $('results').innerHTML=Object.entries({DCF:'DCF top five',Sales:'Sales top five',Eligible:'All 21 eligible',Full:'All 31 positions',SPY:'SPY',Cash:'Idle USD'}).map(([k,label])=>{let r=study.results[k],f=r.fees[fee],tag=r.uncertain.length?'*':'';return row(label,pct(f.year),pct(f.total)+tag,pct(f.cagr)+tag)}).join('');
+ let r=study.results.Full.fees[fee],k=+$('recovery').value/100;
+ $('recoveryLabel').textContent=pct(k);$('stress').textContent='Four-year return across all 31 positions at this recovery assumption is '+pct(r.total+k*(r.full_recovery_scenario-r.total))+'.'
+}
+$('fee').onchange=results;$('recovery').oninput=results;results();
+$('ablations').innerHTML=Object.entries({flat_growth:'5% growth for all',margin_persistence:'Hold margin¹',one_set:'Common margin & turnover'}).map(([k,label])=>{let y=robust.alternatives[k];return row(label,pct(y.year),pct(y.four_floor))}).join('');
+$('ablations').closest('div').insertAdjacentHTML('afterend','<small>¹ Target margin floors at 1%. Common inputs use 23% margin and 2× sales to capital.</small>');
+$('universe').innerHTML=[...study.firms,...Object.keys(data.policy.excluded).sort()].map(s=>{
+ let r=ret[s],x=valuations[s],url=r.url||r.sources.actions[0]||r.sources.mark2022;
+ return row(x?'<button data-t="'+s+'">'+s+'</button>':s,x?(x.score< -1?'No residual':pct(x.score)):'—',pct(r.factor2022-1),r.factor?pct(r.factor-1):'Open',link(url,'Data'))}).join('');
+for(const t of document.querySelectorAll('[data-t]'))t.onclick=()=>{reset(t.dataset.t);$('lab').scrollIntoView();$('ticker').focus({preventScroll:true})};
+$('exclusions').innerHTML=Object.entries(data.policy.excluded).map(([k,s])=>'<div class="mini">'+k+' · '+s+'</div>').join('');
+</script></html>

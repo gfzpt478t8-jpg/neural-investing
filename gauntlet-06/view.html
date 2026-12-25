@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Investing · 06 | What did prices imply?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#142f33;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:970px;margin:auto;padding:0 24px}header{display:flex;justify-content:space-between;padding-block:21px;font-weight:650}small,.sub,footer{font-size:14px;color:#516366}.tag,header{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}section{border:1px solid #dce3df;border-radius:17px;background:#fff;margin-bottom:18px;padding:clamp(16px,3.8vw,36px)}.hero{background:#113839;color:#fff;border:0}.hero .tag{color:#abe5ca}.hero p{color:#d6e5e3;max-width:680px}.hero h1{font:normal clamp(35px,5.1vw,54px)/1.07 Georgia;letter-spacing:-.03em;max-width:710px;margin:18px 0}.hero a{color:#bef8da}h2{font:normal clamp(26px,4vw,36px)/1.12 Georgia;letter-spacing:-.025em;margin:.4em 0}h3{margin:24px 0 7px;font-size:18px}p{margin:10px 0 16px}a,.tag{color:#16685c}a{text-underline-offset:3px}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{padding:16px 18px;background:#eff5f1;border-radius:12px;min-width:0}.big{font-size:clamp(24px,4vw,34px);letter-spacing:-.045em;font-weight:600;display:block}.neg{color:#ae4027}.pos{color:#0a7060}.group{display:flex;gap:8px;align-items:center;margin:15px 0;flex-wrap:wrap}select,button{font:inherit;font-weight:550;font-size:15px;max-width:100%;padding:10px;border:1px solid #aebeba;border-radius:8px;background:white;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#134d49;color:white}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;border-bottom:1px solid #dae3de;padding:9px 5px}th{font-size:13px;font-weight:550;color:#556968}th:first-child,td:first-child{text-align:left;padding-left:0}tr:last-child td{border:0}.bars{margin:14px 0}.bar{display:grid;grid-template-columns:44px 1fr 86px;gap:9px;font:14px/1.95 ui-monospace,monospace;align-items:center;text-align:right}.track{height:20px;position:relative;background:linear-gradient(to right,#f3f5f2 49.8%,#afc1be 49.8% 50.2%,#f3f5f2 50.2%)}i{position:absolute;height:14px;top:3px;background:#228777}.red{background:#cc684e}.note{background:#fcf2e7;padding:15px 18px;border-radius:10px;color:#664124}summary{cursor:pointer;font-weight:600}details{margin-top:16px}label{display:block;font-size:14px}input{width:100%;display:block;accent-color:#167869;margin:14px 0}footer{padding:8px 0 36px}b{font-weight:650}output{float:right;font-weight:650}section{scroll-margin:10px}
+@media(max-width:600px){main,header{padding-inline:10px}.cols{gap:7px}.box{padding:11px 9px}table{font-size:13px}th{font-size:12px}th,td{padding:7px 3px}header{font-size:10px}.bar{grid-template-columns:34px 1fr 76px;font-size:13px}.big{font-size:23px}.sub,small{font-size:13px}.group select{width:100%}.box small{display:block}.hero nav{gap:10px}}
+.deck{max-width:740px}.bar{width:100%;border:0;background:transparent;padding:3px;margin:0}.bar[aria-current=true]{background:#e8f4ec}.bar:hover{background:#edf3f1}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid .big{font-size:clamp(18px,3vw,30px)}td span{display:block;color:#546968;font-size:12px}.faint{color:#607672}h3{margin-top:24px}.wide{overflow:auto}#picks td:nth-child(1){font-weight:650}#picks td:nth-child(1) span{font-weight:400}.bar .track i{display:block}button:focus-visible,select:focus-visible{outline:3px solid #dfa635}button{touch-action:manipulation}.bar{border-radius:3px}.group select{flex-grow:1}.win{color:#096450}.loss{color:#a24527}.hero b{color:#dcf7ed}
+@media(max-width:600px){.grid{gap:4px}#picks table{font-size:12px}.grid .box{padding-inline:6px}.grid .big{font-size:17px}.grid small{font-size:12px}.group button{font-size:14px;padding:9px}.group{gap:5px}#picks th{font-size:11px}}
+</style>
+<header><span>Neural Investing / 06</span><span>25 Dec 2026</span></header>
+<main><section class="hero"><div class="tag">Decision &nbsp; / &nbsp; Keep the existing research benchmark</div>
+<h1>Low expectations didn’t predict higher returns.</h1>
+<p>In all three samples, companies at the top of the ranking had less demanding margin targets. Their actual margins generally fell. A simple low-debt ranking beat the industry model in every sample.</p>
+<nav><a href="#returns">Returns</a><a href="#reality">Margins</a><a href="#industries">Industries</a><a href="#evidence">Evidence</a></nav></section>
+<section id="returns"><div class="tag">01 &nbsp; / &nbsp; 11 annual returns per sample</div>
+<h2>Did the ranking pay off?</h2>
+<p>Each December, rank eligible stocks by how often 80 historical operating scenarios justify the price. The simulation assigns equal weights at the final close. Compare the highest and lowest thirds over the next calendar year.</p>
+<div id="summary"><table><tr><th>Spread</th><th>13F</th><th>Dow</th><th>Berkshire</th></tr><tr><td>Industry</td><td>−1.25</td><td>+0.63</td><td>−5.50</td></tr><tr><td>Low debt</td><td>+12.73</td><td>+11.16</td><td>+11.66</td></tr></table></div>
+<p class="sub">Mean annual differences in percentage points (pp), 2015–25. Each group pays 10 basis points on entry and exit. The spread compares two long portfolios. A trading strategy that shorts stocks faces additional costs.</p>
+<h3>Explore the portfolios</h3>
+<div id="buttons" class="group"><button id="primary">13F managers</button><button id="dow">Dow</button><button id="berkshire">Berkshire</button></div>
+<div class="sub" id="sample"></div>
+<div class="group"><select id="metric" aria-label="Portfolio ranking"><option value="score">Industry model</option><option value="pool">Pooled peers</option><option value="macro">Industry and yield curve</option><option value="flat">Unchanged margin</option><option value="quality">Low net debt</option><option value="value">High EBIT / EV</option><option value="adjust">Industry after controls</option><option value="lower">Discount rate −1.5 pp</option><option value="higher">Discount rate +1.5 pp</option></select></div>
+<div class="grid" id="stats" aria-live="polite"></div>
+<div class="bars" id="bars"></div>
+<p class="sub">Select a year to inspect its holdings. The chart scale adjusts to the selected comparison. The exact two-sided sign test assumes independent annual signs.</p>
+<h3 id="year"></h3><div id="picks"></div>
+<p class="sub">Rows follow the selected ranking. “Required” gives the year-three EBIT margin needed at the industry model’s median growth rate. “Actual” gives the subsequent three-year margin where available. Returns cover one calendar year after costs. A dash indicates missing or immature data.</p>
+<details><summary>Ranking rules and robustness checks</summary><div id="stress"></div>
+<p>Rank the fraction of cases where enterprise value from discounted cash flow exceeds observed EV. Break ties with the median valuation ratio. Compare the top and bottom floor(n / 3) stocks. For controls, regress score ranks on the ranks of log market cap, EBIT / EV, EBIT margin, net debt relative to market cap and trailing revenue growth. Rerank the residuals. Thin samples and repeated companies limit inference.</p>
+<p>The prior capital sensitivity keeps the new operating paths and restores the earlier issuer-specific capital turnover, growth fade and terminal return assumptions. Gauntlet 05 also used a different operating distribution. The 13F roster was chosen retrospectively. Dow portfolios use the constituents at each formation date. Berkshire uses the 25 largest original Q3 share positions for 2014–23 and the 30 from the prior test for 2024. The samples share market years and holdings. These are historical simulations of equally weighted selections.</p></details></section>
+<section id="reality"><div class="tag">02 &nbsp; / &nbsp; Three-year operating outcomes</div>
+<h2>What did the price require?</h2>
+<p>The same model both ranks the stocks and solves for the operating margin that justifies their price. An apparent margin surprise can therefore arise simply because the starting hurdle was low. Actual margin changes provide a separate test.</p>
+<div id="realtable"></div><p class="sub">Median change in EBIT margin over three years, by original industry ranking. Includes only matched outcomes for portfolios starting in 2015–23. A negative change indicates deterioration.</p>
+<div class="group"><select aria-label="Operating outcome sample" id="case"><option value="primary">13F managers</option><option value="dow">Historical Dow</option><option value="berkshire">Berkshire holdings</option></select></div>
+<div id="realdetail"></div><div class="note" id="bound"></div>
+<details><summary>What can the reverse DCF tell us?</summary>
+<p>The reverse DCF solves for one conditional margin. Many growth, reinvestment and discount assumptions can produce the same price. At the median peer growth rate, some prices require margins above 100%. That flags a failed assumption. It says little about what investors literally forecast.</p>
+<p>We use the last available ten-year Treasury yield by December 20 plus 5.5 pp, a 23% tax on positive EBIT, $1.50 of incremental sales per dollar reinvested and a ten-year projection. Growth fades toward 2.5% with a three-year half-life after year three. Terminal return on capital is 10%. Margins move linearly to year three and then stay fixed. For pricing we cap scenario growth at −45% to 85% and margins at −40% to 80%. The reverse solve allows economically impossible margins to expose model limitations.</p>
+<p>The 80 scenarios pair each historical company’s annualized sales growth with its margin change. “Cleared price” plugs realized three-year growth and margin back into this same valuation and retains the assumed future path. It does not measure investor profit. The three-year test and the one-year portfolio test answer different questions.</p></details></section>
+<section id="industries"><div class="tag">03 &nbsp; / &nbsp; 9,809 forecasts · 2018–23</div>
+<h2>Industry calibration improved coverage at a price.</h2>
+<p>Pooling across industries gave the lowest median margin error. Giving priority to industry peers helped slightly with sales growth but hurt margin accuracy in five of six cohorts.</p>
+<div id="accuracy"><p>Median margin errors were 5.09 pp for pooled peers and 5.22 pp for industry peers. Industry-level adjustments lifted coverage from 72.08% to 78.57% by widening the typical interval from 18.33 pp to 22.26 pp.</p></div>
+<p class="sub">Median absolute error in pp. The simple baseline holds today’s margin fixed and assumes 5% annual sales growth. All methods use the same 7,605 realized outcomes.</p>
+<h3>Did the 80% interval cover 80% of outcomes?</h3>
+<div class="group"><select id="sector" aria-label="Select industry"></select></div><div id="sectorinfo"></div>
+<div id="repair"></div>
+<p class="sub">Width and interval score are medians, in pp. Lower scores reward narrower intervals and penalize misses at ten times the distance outside the interval. The two adjusted ranges are exploratory. Some resource companies show exceptionally wide intervals, particularly SIC 13. Treat those intervals as a sign of model instability. Each uses earlier forecast errors that were already observable.</p>
+<details><summary>View the six cohorts and methodology</summary><div id="annual"></div>
+<p>We use the latest usable original 10-K filed in the year through September 30 for each US-incorporated company outside SIC 6000–6999. Require unambiguous reported USD sales of at least $50 million and starting margins within ±100%. Match a later fiscal year-end within 45 days of its third anniversary and a filing by September 30 three years later. The SEC rounds fiscal dates to month end. The sample includes 2,487 non-December year-ends. Tag availability and reporting changes affect eligibility.</p>
+<p>At each origin, take 80 prior three-year transitions with known outcomes and exclude the target issuer. Match operating margin, log sales and recent sales growth, using 5% growth where prior sales are missing (1,039 cases). Reserve up to 40 slots for the same two-digit SIC when at least ten such transitions exist. Fill remaining slots from the nearest pooled peers. Some historical issuers contribute multiple years. The macro variant also matches September’s ten-year minus two-year Treasury yield.</p>
+<p>To recalibrate the 10th and 90th percentiles, scale each side by the 80th percentile of earlier absolute errors divided by the corresponding half-width. Industry estimates with 30 or more cases get weight n / (n + 100), with the rest going to the pooled estimate. The ranges widen without changing the median. No portfolio returns were used to fit them.</p>
+<p id="same"></p></details></section>
+<section id="evidence"><div class="tag">04 &nbsp; / &nbsp; Coverage and decisions</div>
+<h2>Who disappears from the data?</h2>
+<p>Among 2,585 starting issuers, 1,838 contribute at least one matched result. We retained 2,204 unmatched forecasts in the denominator. Missing outcomes were much more common for companies that started with operating losses.</p>
+<div id="missing"></div>
+<p class="note">Depending on how the missing forecasts resolved, coverage of the original industry interval could range from 55.9% to 78.4%. Even the best case falls short of 80%.</p>
+<p>Historical holdings retain acquired companies. For example, Berkshire’s 2019 USG return uses the $43.50 cash settlement. The 2023 Activision return includes the $95 acquisition payment and $0.99 dividend. Neither issuer needs to exist today to count.</p>
+<details><summary>Audit the historical coverage</summary>
+<p>The SEC panel spans 71 quarterly archives from 2009 Q1 through 2026 Q3. The filters yielded 39,209 usable filings from 6,575 issuers. Operating outcomes can disappear because of acquisitions, financial distress, changing fiscal dates or missing financial tags. The interval bounds assume every unmatched outcome either misses or hits.</p>
+<p>The return test includes 543 ranked observations across 443 distinct issuer-years. Of the 250 added Berkshire holdings, 226 use adjusted closes and 24 use SEC price records, corporate actions and distributions. Event cash earns zero. A few year-end marks use reported position value divided by shares. Nine signals use slightly earlier December quotes, three among ranked companies. The 2025 Berkshire sample adds 30 positions from Gauntlet 05. Of all 280, 171 passed the valuation screen.</p>
+<p>The operating-company screen excludes banks, insurers, REITs, trackers, foreign annual reporters and incomplete statements. It retains Aon as a fee-based broker despite its financial SIC, consistent with Gauntlet 05. GM includes finance debt. USG’s 2016 comparison crosses a divestiture. The calculations include 31 accounting reconciliations. Missing-payoff tests confirm that the code invalidates an affected portfolio year.</p>
+<p>FormThirteen supplied the 2017 Berkshire filing. Financeapis.dev supplied 2018, 2019, 2021 and 2022 and dated Treasury observations. SEC originals cover the remaining added years. All 233 positions in the five provider files matched by identifier, shares and value. The archived replay also checks 385 price observations and 94 annual returns. Treasury quotes match the official daily tables.</p></details>
+<h3>Decision criteria</h3>
+<p><b>Margin accuracy failed.</b> We required at least 5% lower median error than both persistence and pooled peers, 75–85% matched coverage, no worse median interval score than pooled and wins in four of six years. Only the interval score cleared its threshold.</p>
+<p><b>Investment performance failed.</b> We required positive raw and controlled spreads in every sample, outperformance against pooled peers and low debt, sign-test p below 0.05 and positive results under both rate shocks. None of the three samples cleared all checks.</p>
+<p><b>Full-market validation remains open.</b> The wider filing panel tests operating outcomes. The price panel tests narrower historical portfolios. The observations overlap, the backtest years have been seen before and the data cannot establish performance in an untouched period. The original 2027 paper portfolio remains unchanged.</p>
+<p class="sub">Sources include <a href="https://financeapis.dev/">financeapis.dev</a>, <a href="https://formthirteen.com/">FormThirteen</a>, the <a href="https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets">SEC financial statement archives</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates">US Treasury</a>, historical price records and <a href="https://www.sec.gov/Archives/edgar/data/757011/000075701119000030/form8-k_04242019.htm">USG’s merger filing</a>. Individual source records accompany the replay.</p></section>
+<footer>Neural Investing Engine · 06 &nbsp; / &nbsp; Research simulation<br>Run <code>sh run.sh</code> in the archive with Python 3.12, NumPy and SciPy. The replay uses the archived inputs and needs no credentials.</footer></main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id),put=(k,h)=>$(k).innerHTML=h,pc=(v,n=1)=>v==null?'—':(100*v).toFixed(n)+'%',pp=v=>(v>0?'+':'')+(100*v).toFixed(2)+' pp',shade=v=>'<b class="'+(v<0?'neg':'pos')+'">'+pp(v)+'</b>',box=(a,b)=>'<div class="box"><small>'+a+'</small><span class="big">'+b+'</span></div>',table=(h,r)=>'<table><thead><tr>'+h.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const R=D.market.results,C=D.calibration,F=D.repair,names={primary:'13F',dow:'Dow',berkshire:'Berkshire'},keys=Object.keys(names);
+let group='primary',year=2025;
+put('summary',table(['Top − bottom','13F','Dow','Berkshire'],[['Industry','score'],['Pooled','pool'],['After controls','adjust'],['Low debt','quality']].map(([n,k])=>[n,...keys.map(g=>shade(R[g].stats[k].avg))])));
+function picks(){
+ const k=$('metric').value;
+ let ls=D.securities.filter(r=>r.group===group&&r.year===year).sort((a,b)=>b[k]-a[k]||(b[k+'Tie']||0)-(a[k+'Tie']||0)||(a.key<b.key?-1:1)),n=Math.floor(ls.length/3);
+ const a=R[group].annual.find(r=>r.year===year);
+ put('year',year+' · '+names[group]+' · '+pp(a[k]));
+ put('picks',table(['Stock','Start EBIT<br>margin','Required','Actual','Return'],ls.map((r,i)=>[r.ticker+'<span>'+(i<n?'Top':i>=ls.length-n?'Low':'Middle')+'</span>',pc(r.m),pc(r.need),pc(r.M),pc(r.factor*999/1001-1)])));
+ for(const b of document.querySelectorAll('#bars button'))b.setAttribute('aria-current',+b.dataset.y===year);
+}
+function draw(g){
+ group=g;let d=R[g],k=$('metric').value,s=d.stats[k];
+ keys.forEach(v=>$(v).setAttribute('aria-pressed',v===g));
+ put('sample',d.rows+' ranked positions · '+d.local+' with local industry peers · '+d.overlap+' issuer-years shared with preceding samples');
+ put('stats',box('Mean spread',shade(s.avg))+box('Wins',s.wins+' / 11')+box('Sign test p',s.p.toFixed(3)));
+ let max=Math.max(...d.annual.map(v=>Math.abs(v[k])));
+ put('bars',d.annual.map(r=>{let v=r[k],w=Math.abs(v)/max*49;return '<button class="bar" data-y="'+r.year+'">'+r.year+'<span class="track"><i class="'+(v<0?'red':'')+'" style="left:'+(v<0?50-w:50)+'%;width:'+w+'%"></i></span>'+pp(v)+'</button>'}).join(''));
+ document.querySelectorAll('#bars button').forEach(b=>b.onclick=()=>{year=+b.dataset.y;picks()});
+ let rows=[['Base industry ranking',shade(d.stats.score.avg)],['Lower discount rate',shade(d.stats.lower.avg)],['Higher discount rate',shade(d.stats.higher.avg)],['Top vs all eligible',shade(d.stats.active.avg)]];
+ if(g==='berkshire'){for(let [n,m]of [['Exclude overlapping names','novel'],['Exclude earlier quotes','freshOnly'],['Exclude GM','noGM'],['Exclude Aon','noAON']])rows.push([n,shade(d[m].stats.score.avg)])}
+ else rows.push(['Prior capital assumptions',shade(D.capital[g].avg)],['Original Gauntlet 05 model',shade(d.stats.old.avg)]);
+ put('stress',table(['Sensitivity','Mean difference'],rows));
+ picks()
+}
+keys.forEach(k=>$(k).onclick=()=>draw(k));$('metric').onchange=()=>draw(group);draw(group);
+put('realtable',table(['Sample','Top third','Bottom third'],keys.map(k=>[names[k],shade(R[k].reality.top.movement),shade(R[k].reality.low.movement)])));
+function reality(){
+ let d=R[$('case').value].reality,t=d.top,l=d.low;
+ for(let [n,v]of [['top',t],['low',l]]){let a=D.securities.filter(r=>r.group===$('case').value&&r.bucket===n&&r.M!=null).map(r=>r.need).sort((a,b)=>a-b);v.required=(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2}
+ const row=(n,k,fmt=pp)=>[n,fmt(t[k]),fmt(l[k])];
+ put('realdetail',table(['Median or rate','Top','Bottom'],[['Matched',t.observed+'/'+t.n,l.observed+'/'+l.n],row('Required margin','required',x=>pc(x)),row('Start − required','flatBias'),row('Actual − required','bias'),row('Margin change','movement'),row('Cleared price','hit',x=>pc(x))]));
+ put('bound','Even assigning every missing top result the worst possible margin and every missing bottom result the best leaves a '+pp(t.minBias-l.maxBias)+' difference in median surprises. The starting margins already showed a '+pp(t.flatBias-l.flatBias)+' difference relative to their hurdles.');
+}
+$('case').onchange=reality;reality();
+const pts=x=>(x*100).toFixed(2);
+put('accuracy',table(['Model','Margin','Sales growth'],[['Simple','simple'],['Pooled','pool'],['Industry','sic'],['Industry + curve','curve']].map(([n,k])=>[n,...[C.margin,C.growth].map(a=>pts(k==='simple'?a.simple:a[k].error))])));
+const labels={13:'Oil and gas extraction',20:'Food products',28:'Chemicals and drugs',33:'Primary metals',34:'Fabricated metals',35:'Machinery and computers',36:'Electronics',37:'Transport equipment',38:'Instruments',48:'Communications',49:'Utilities and sanitation',50:'Durable goods wholesale',51:'Nondurable goods wholesale',56:'Apparel stores',58:'Eating and drinking places',59:'Miscellaneous retail',70:'Hotels and lodging',73:'Business services',80:'Health services',87:'Engineering and management'};
+put('sector','<option value="all">All industries</option>'+Object.keys(F.groups).sort((a,b)=>F.groups[b].n-F.groups[a].n).map(k=>'<option value="'+k+'">'+k+' · '+labels[k]+'</option>').join(''));
+function industry(){
+ const k=$('sector').value,v=k==='all'?F.all:F.groups[k];
+ put('sectorinfo','<p class="sub">'+v.observed.toLocaleString('en-US')+' matched of '+v.n.toLocaleString('en-US')+' forecasts · '+v.issuers+' issuers. The selector lists industries with at least 100 forecasts.</p>');
+ put('repair',table(['Range','Covered','Width','Score'],[['Pooled peers','pool'],['Industry peers','sic'],['Pooled adjustment','globalBand'],['Industry adjustment','industryBand']].map(([n,key])=>[n,pc(v[key].hit),pts(v[key].width),pts(v[key].loss)]))+'<p class="sub">Median absolute error was '+pts(v.sic.error)+' pp with industry peers and '+pts(v.pool.error)+' pp with pooled peers. Industry adjustment changes the range, leaving this error unchanged.</p>');
+}
+$('sector').onchange=industry;industry();
+put('annual',table(['Origin','Matched','Pooled error','Industry error'],Object.entries(C.annual).map(([k,v])=>[k,v.observed+'/'+v.n,pts(v.pool.error),pts(v.sic.error)])));
+put('same','On '+C.common.n.toLocaleString('en-US')+' common filings with identical realized margins, Gauntlet 05 covered '+pc(C.common.old.hit)+' and the unadjusted industry method covered '+pc(C.common.sic.hit)+'. Median widths were '+pts(C.common.old.width)+' and '+pts(C.common.sic.width)+' pp. Gauntlet 05 used March information and this test uses September, so this is a descriptive comparison.');
+put('missing',table(['Starting EBIT','Missing','Rate'],[['Negative',F.selection.loss],['Zero or positive',F.selection.rest]].map(([n,v])=>[n,(v.n-v.observed)+' / '+v.n,pc(1-v.observed/v.n)])));
+</script></html>

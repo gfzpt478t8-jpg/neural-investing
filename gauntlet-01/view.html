@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural investing · Gauntlet 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142e31;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:970px;margin:auto;padding:30px 22px 80px}header{display:flex;justify-content:space-between;border-bottom:1px solid #b1c3bd;padding-bottom:15px}header,small,label,.meta,th{font:600 11px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.03em}h1{font-size:clamp(39px,6.6vw,68px);margin:38px 0 15px}h2{font-size:34px;margin:42px 0 12px}p{max-width:78ch;margin:12px 0 17px}.lead{font-size:19px;color:#3b5e5c}.panel{background:#113538;color:#fff;padding:26px;margin:28px 0;border-radius:12px}.cols,.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields{grid-template-columns:1.05fr 1.25fr 1fr}.panel small,.panel label,.panel .meta{color:#abd2c8}select,input{font:inherit;width:100%;margin-top:7px;min-width:0;accent-color:#b4edaf}select,input[type=number]{border:1px solid #628380;color:white;background:#193f42;padding:10px 6px;border-radius:5px;font-size:16px}label{display:block;min-width:0}input[type=range]{height:38px}.panel h2{margin:24px 0 4px}.num{font-family:Georgia,serif;font-size:42px;color:#c1f3b7;line-height:1.3}.note,.panel p{font-size:14px}.panel p{color:#d2e4df}.panel a{color:#beecc0}a{color:#00685b}svg{display:block;width:100%;margin:12px auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:right;border-bottom:1px solid #c9d4ce;padding:10px 7px;white-space:nowrap}th{color:#506664;letter-spacing:.3px}td:first-child,th:first-child{text-align:left;padding-left:0}tr:nth-child(even){background:#ebeee8}.scroll{overflow-x:auto}.line{border-top:1px solid #638381;margin-top:18px;padding-top:16px}.tag{color:#96552a}.bar{height:8px;background:#d3dcd4;margin:5px 0 13px}.bar i{display:block;height:100%;background:#16746a}details{border-top:1px solid #aebfb7;padding:15px 0}summary{cursor:pointer;font-weight:600}.split{display:flex;justify-content:space-between;gap:12px}.callout{border-left:3px solid #bc6636;padding-left:16px}
+@media(max-width:620px){main{padding:18px 15px 55px}.panel{padding:18px}.fields,.cols{grid-template-columns:1fr;gap:9px}header{font-size:10px}.num{font-size:37px}.panel h2{font-size:27px}td,th{padding:8px 4px}th{font-size:10px}table{font-size:13px}.lead{font-size:17px}}
+</style>
+<main><header><span>Neural investing / 01</span><span>25 Dec 2026</span></header>
+<h1>How fast can we<br>revalue 100 companies?</h1>
+<p class="lead">Both a small neural network with a fallback and a conventional lookup table finished in under 5 ms at the median. The larger uncertainty came from assumptions about the businesses.</p>
+<section class="panel">
+<div class="meta">Scenario explorer &nbsp; / &nbsp; Financial data through 30 June 2025</div>
+<p>Choose a company and change the scenario. The browser runs a small neural network and checks it against stored results from 100,000 simulated paths.</p>
+<div class="fields">
+<label>Company<select id="company"></select></label>
+<label>Scenario<select id="scenario"><option value="base">Base case</option><option value="rate_down">Discount rate −1 pp</option><option value="rate_up">Discount rate +1 pp</option><option value="growth_down">Growth −2 pp</option><option value="growth_up">Growth +2 pp</option><option value="stress">Combined stress</option></select></label>
+<label>Cash margin · <output id="pct">16%</output><input type="range" min="1" max="45" value="16" id="margin"></label></div>
+<h2 id="title"></h2><p id="context"></p>
+<div class="cols"><div><small>Median discounted cash flows</small><div class="num" id="median"></div></div><div><small>Change vs original base</small><div class="num" id="change"></div></div></div>
+<div id="plot"></div>
+<p id="error"></p>
+<div class="line cols"><div><label>Hypothetical enterprise value · $bn<input type="number" step="any" min="0" id="target" inputmode="decimal"></label></div><div><small>Required constant cash margin</small><div class="num" id="implied"></div></div></div>
+<p>Reverse calculation holds other inputs fixed. The starting target is the base model median rounded to $0.01bn. Enter your own enterprise value. No live market price is embedded.</p>
+<details><summary>Inspect the financial inputs</summary><p id="inputs"></p></details>
+</section>
+<p class="callout">These are conditional business value estimates. The model omits net debt, share dilution and company-specific reinvestment. Its 5th and 95th percentiles describe simulated paths. They cannot establish real loss probabilities.</p>
+<h2>Which method earned its speed?</h2>
+<p>One CPU thread processed 100 companies per request, starting with annual sales already in memory and ending with three dollar estimates per company. The full model used 10 million path evaluations per batch, sharing the same random shocks across companies. Timings exclude data retrieval, setup, training and display.</p>
+<div class="scroll"><table><thead><tr><th>Method</th><th>Median ms</th><th>p95 ms</th><th>Speed</th><th>Error</th></tr></thead><tbody id="times"></tbody></table></div>
+<p class="note">Error is the median absolute relative difference in the middle valuation against the full simulation. Each timing uses 11 interleaved runs after warmup. The last row uses a separate paired timing. The unguarded network failed the range check. The repaired version falls back to simulation for SoundHound in the base case.</p>
+<p id="cost"></p>
+<details><summary>Acceptance checks and reproducibility</summary><div id="gates"></div>
+<p>All six scenarios used the same reference shocks. An independent NumPy implementation matched 2,100 C++ quantiles within 9 × 10⁻¹⁶ relative error. A second random seed changed the median valuation by a typical 0.077%, more than the approximation error. A new random seed still uses the same economic assumptions.</p>
+<p>One Intel Xeon Platinum 8573C CPU thread, Linux, Python 3.12, NumPy 2.3.5, SciPy 1.17 and g++ 14.2. The source bundle includes frozen inputs and a shell runner. From its root, run <code>sh run.sh</code> with the pinned Python dependencies and g++ installed. Timings vary with load.</p></details>
+<h2>The forecast bands were too narrow</h2>
+<p>Across 317 observations, actual next reported sales landed inside the model’s 90% interval 222 times. Median absolute forecast error was 6.24%, compared with 14.05% for unchanged sales. Some fiscal years had ended by the cutoff. Restricting the test to future fiscal year ends gave 84 hits out of 122.</p>
+<div id="bars"></div>
+<p>As an exploratory adjustment, I widened the log ranges by 1.70× using 121 earlier observations available by the end of 2022. Coverage on the two later dates rose from 145/194 to 177/194. The adjustment followed inspection of the original results. It needs an untouched test.</p>
+<h2>Did the simulation improve stock selection?</h2>
+<div class="scroll"><table><thead><tr><th>Annualized return</th><th>0 bp</th><th>10 bp</th><th>50 bp</th></tr></thead><tbody id="returns"></tbody></table></div>
+<p>From 2016 through 2025 the model trailed the simpler sales-to-market-cap rule in the full sample and in every test that removed one company. Both rules chose the same top three in six years. All simulation methods chose the same three as the reference every year.</p>
+<p class="callout">This test selected ten surviving companies in hindsight. Historical market-cap vintages remain unverified. These results cannot establish an investable edge. A valid test needs a dated universe including delistings, archived prices, corporate actions and total returns.</p>
+<details><summary>Portfolio construction and data sources</summary><p>ADBE, MSFT, ORCL, CRM, INTU, ADSK, CDNS, SNPS, FICO and PTC supplied 84 eligible company-years. Each November 30 cutoff used 5–10 eligible companies. The strategy bought an equal-weight top three at the final December close for the following calendar year, ranking by median model value divided by market cap and assuming zero net debt. The comparator used sales divided by market cap. Costs apply per side including entry and final liquidation. Returns include reinvested dividends and exclude tax. Cash earned zero.</p>
+<p>Annual revenue came from financeapis.dev via find_sec_filer and get_fundamentals_series with raw annual revenue and a limit of 18 years. For each data row in the bundle the fields are start, end, feed filing date, dollars, unit, accession, weighted components, flags and restatement indicator. The cross-check rows hold period end, accession, match, operating cash and purchases of property and equipment. All 300 primary observations matched SEC records. Six dates lagged fiscal year-end by over a year. Changes of reporting tag can make the earliest feed record later than the earliest public filing.</p>
+<p>Market caps came from <a href="https://companiesmarketcap.com/adobe/marketcap/">CompaniesMarketCap</a> and annual returns from <a href="https://totalrealreturns.com/n/ADBE">Total Real Returns</a>. The bundle links each company’s inputs. No trades were placed.</p></details>
+<h2>What to build next</h2>
+<p>Start with a filing-linked comparison of what changed in a valuation. Use conventional simulation until a more complex model misses the latency target. Replace the common margin and add net debt, dilution and reinvestment before testing security values. For 87 firms with comparable inputs, trailing operating cash flow less equipment purchases ranged from 3.7% to 33.4% of sales at the 10th and 90th percentiles. Six were nonpositive.</p>
+<p>Existing tools already offer reverse valuation and scenario analysis. Demand for a replay of historical assumptions remains unverified. Test it with analysts and measure time saved, errors and willingness to pay. Verify redistribution rights before any commercial release.</p>
+<details><summary>Research and competing approaches</summary><div id="research"></div></details>
+</main>
+<script>
+const data=/*PAYLOAD*/;
+const $=s=>document.getElementById(s),{v,b,c,w,weights}=data;
+const money=x=>'$'+(x/1e9).toFixed(2)+'bn',pc=x=>(x*100).toFixed(1)+'%';
+const options=v.tickers.map((s,i)=>[s,i]).sort();
+$('company').innerHTML=options.map(([s,i])=>'<option value="'+i+'">'+s+'</option>').join('');
+$('company').value=0;
+function infer(i,key){
+ const [shift,r]=v.scenarios[key],g=v.parameters[i][0]+shift,s=v.parameters[i][1];
+ if(g<-.2||g>.5||s<.04||s>.22||r<.065||r>.15)return [v.usd[key].A[i],true];
+ const x=[(g-.15)/.35,(s-.13)/.09,(r-.1075)/.0425], [W,B,R]=weights;
+ const a=[1,...x,...B.map((z,j)=>Math.tanh(x.reduce((u,t,k)=>u+t*W[k][j],z)))];
+ return [[0,1,2].map(j=>Math.exp(a.reduce((u,t,k)=>u+t*R[k][j],0))/(r-.025)*v.sales[i][2]),false];
+}
+function draw(reset=false){
+ const i=+$('company').value,key=$('scenario').value,sym=v.tickers[i],a=+$('margin').value,scale=a/16;
+ const [raw,fallback]=infer(i,key),q=raw.map(x=>x*scale),ref=v.usd[key].A[i],base=v.usd.base.A[i][1];
+ const [name,cik,end,filed,id]=data.co[i], [shift,r]=v.scenarios[key];
+ if(reset)$('target').value=(base/1e9).toFixed(2);
+ $('pct').textContent=a+'%';$('title').textContent=name;
+ $('context').textContent='Starting annual log growth '+pc(v.parameters[i][0]+shift)+' · discount rate '+pc(r)+' · terminal growth 2.5%';
+ $('median').textContent=money(q[1]);$('change').textContent=pc(q[1]/base-1);
+ const pos=20+260*(q[1]-q[0])/(q[2]-q[0]);
+ $('plot').innerHTML='<svg role="img" aria-label="Model interval" viewBox="0 0 300 48"><path d="M20 14H280" stroke="#77b7ac" stroke-width="5"/><circle cx="'+pos+'" cy="14" r="6" fill="#c1f3b7"/><g fill="#e1f4ec" font-size="10"><text x="0" y="38">5th · '+money(q[0])+'</text><text x="300" y="38" text-anchor="end">95th · '+money(q[2])+'</text></g></svg>';
+ $('error').textContent=(fallback?'Outside training range. Using full simulation.':'Neural estimate. Median difference from simulation '+(100*Math.abs(raw[1]/ref[1]-1)).toFixed(4)+'%.')+' Reference median '+money(ref[1]*scale)+'.';
+ $('implied').textContent=+$('target').value>0?pc(+$('target').value*1e9*.16/raw[1]):'—';
+ $('inputs').innerHTML='Annual revenue, oldest first · '+v.sales[i].map(money).join(' → ')+'. Latest year ended '+end+', filed '+filed+'. <a href="https://www.sec.gov/Archives/edgar/data/'+cik+'/'+id.replaceAll('-','')+'/'+id+'-index.html">SEC filing</a>.<br>Operating cash less equipment purchases as a share of sales · '+(sym in data.m?pc(data.m[sym]):'unavailable')+'. This historical ratio differs from a forward cash margin.<br>Annual log growth starts at the trailing two-year rate and moves 35% toward 3% each year. Volatility uses the difference between two annual log growth rates divided by √2 in absolute value, bounded to 4–22%. Five annual cash flows use a constant margin. Combined stress subtracts 10 percentage points from initial growth and raises the discount rate to 14%.';
+}
+for(const id of ['company','scenario','margin','target'])$(id).oninput=()=>draw(id==='company');
+draw(true);
+const names={A:'Full simulation',B:'Unguarded network',C:'Hybrid network',D:'Lookup table',E:'Guarded network',F:'4,096 Sobol paths'};
+for(const [k,name] of Object.entries(names)){
+ const t=k==='F'?c:b.timing[k],e=k==='F'?c.errors.base:b.errors.base[k];
+ $('times').innerHTML+='<tr><td>'+name+'</td><td>'+t.median_ms.toFixed(2)+'</td><td>'+t.p95_ms.toFixed(2)+'</td><td>'+t.speedup.toFixed(1)+'×</td><td>'+(k==='A'?'—':e.median_error_pct.toFixed(4)+'%')+'</td></tr>';
+}
+$('cost').textContent='Generating 1,053 training examples took '+b.offline_s.labels.toFixed(2)+' s. Fitting the hybrid took '+(1000*b.offline_s.C).toFixed(1)+' ms. Its estimated break-even point was '+b.timing.C.break_even_batches+' full batches compared with rerunning 100,000 paths. The Sobol method used no training and met the latency target in a separate exploratory run.';
+$('gates').innerHTML='<p>The hybrid and lookup table passed the 10× speed and 100 ms p95 targets. The repaired network passed using linear interpolation, but one trial took 102.27 ms. Its nearest-rank p95 fails the latency target. Across six scenarios each stayed below 1% median error, 2% p95 error in both tails and 0.5 percentage point p95 error in sensitivity. All shock directions matched. Each routed six of six out-of-range probes to full simulation. The unguarded network routed none. Range checks cannot detect a business model change inside familiar numerical bounds.</p>';
+for(const [k,t] of Object.entries(data.hist).slice(0,4))$('bars').innerHTML+='<div class="split"><span>'+k+'</span><b>'+t.hits+' / '+t.n+' · '+pc(t.coverage)+'</b></div><div class="bar"><i style="width:'+100*t.coverage+'%"></i></div>';
+for(const [k,label] of Object.entries({sales_to_cap:'Sales / market cap',proxy_to_cap:'Model / market cap',equal_eligible:'Eligible stocks',equal_weight_10:'All ten stocks',SPY:'SPY',idle_USD:'Cash'}))$('returns').innerHTML+='<tr><td>'+label+'</td>'+[0,10,50].map(n=>'<td>'+(100*w.cagr_by_fee_bps[n][k]).toFixed(2)+'%</td>').join('')+'</tr>';
+for(const d of data.r.evidence)$('research').innerHTML+='<p><a href="'+d.url+'">'+d.topic+'</a> '+d.finding+(d.additional_url?' <a href="'+d.additional_url+'">Further evidence</a>':'')+'</p>';
+</script></html>
