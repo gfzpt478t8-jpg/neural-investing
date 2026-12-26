@@ -1,0 +1,20 @@
+{
+  "2012-strict": {
+    "linked": 0,
+    "owned": 0,
+    "ownedValue": 0,
+    "revenueVerified": 46,
+    "rows": 53
+  },
+  "2013-strict": {
+    "linked": 38,
+    "owned": 29,
+    "ownedValue": 7,
+    "revenueVerified": 58,
+    "rows": 70
+  },
+  "distinctCUSIPs": 1744,
+  "issuers": 77,
+  "managers": 15,
+  "positions": 2617
+}

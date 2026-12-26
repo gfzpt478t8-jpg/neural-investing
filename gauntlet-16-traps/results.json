@@ -1,0 +1,2042 @@
+{
+  "passGate": false,
+  "tests": {
+    "2012-asFiled": {
+      "base": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.44564177728522164,
+          "payoff": 4.036763690727405,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.017057396243572387,
+        "kept": {
+          "hit": 0.9090909090909091,
+          "n": 11,
+          "net": 0.42858438104164925,
+          "payoff": 6.2632176758087885,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.010458228186360965,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "MXC",
+            "AL"
+          ],
+          [
+            "OTEX",
+            "AROC"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8571428571428571,
+          "n": 7,
+          "net": 0.47244625709654964,
+          "payoff": 3.231629813087263,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.44564177728522164,
+          "payoff": 4.036763690727405,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.013259338307292257,
+        "kept": {
+          "hit": 0.9166666666666666,
+          "n": 12,
+          "net": 0.4323824389779294,
+          "payoff": 6.257357315716135,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.11447742860765327,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "AROC",
+            "AL"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8333333333333334,
+          "n": 6,
+          "net": 0.4721604538998061,
+          "payoff": 3.3506264180077547,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "eligible": 53,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.43985921597023037,
+          "payoff": 3.883730341469593,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.016989166726964378,
+        "kept": {
+          "hit": 0.9090909090909091,
+          "n": 11,
+          "net": 0.422870049243266,
+          "payoff": 5.900904034642074,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.010416395315532194,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "MXC",
+            "AL"
+          ],
+          [
+            "OTEX",
+            "AROC"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8571428571428571,
+          "n": 7,
+          "net": 0.46655647796974575,
+          "payoff": 3.1391936280344432,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      }
+    },
+    "2012-market": {
+      "base": {
+        "base": {
+          "hit": 0.8181818181818182,
+          "n": 44,
+          "net": 0.4258449257997536,
+          "payoff": 2.9141753402684434,
+          "rate": 0.09090909090909091,
+          "severe": 4
+        },
+        "excess": 0.07353718108004764,
+        "kept": {
+          "hit": 0.90625,
+          "n": 32,
+          "net": 0.4993821068798012,
+          "payoff": 8.547322539087919,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.3678679614619802,
+        "pairs": [
+          [
+            "ETM",
+            "CALX"
+          ],
+          [
+            "ESTE",
+            "TG"
+          ],
+          [
+            "VSH",
+            "HIL"
+          ],
+          [
+            "INTT",
+            "DXR"
+          ],
+          [
+            "NOVT",
+            "SMTX"
+          ],
+          [
+            "GTN",
+            "AL"
+          ],
+          [
+            "BGG",
+            "USAP"
+          ],
+          [
+            "UONE",
+            "CJJD"
+          ],
+          [
+            "FIX",
+            "HSC"
+          ],
+          [
+            "KBAL",
+            "AROC"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "AWX",
+            "GSAT"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.5833333333333334,
+          "n": 12,
+          "net": 0.22974577625295972,
+          "payoff": 2.1719243627715143,
+          "rate": 0.3333333333333333,
+          "severe": 4
+        },
+        "relativeReduction": 1.0,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.8181818181818182,
+          "n": 44,
+          "net": 0.4258449257997536,
+          "payoff": 2.9141753402684434,
+          "rate": 0.09090909090909091,
+          "severe": 4
+        },
+        "excess": 0.06842517584048718,
+        "kept": {
+          "hit": 0.90625,
+          "n": 32,
+          "net": 0.49427010164024077,
+          "payoff": 8.46088546238627,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.4969646789713989,
+        "pairs": [
+          [
+            "ETM",
+            "CALX"
+          ],
+          [
+            "ESTE",
+            "TG"
+          ],
+          [
+            "VSH",
+            "HIL"
+          ],
+          [
+            "INTT",
+            "DXR"
+          ],
+          [
+            "NOVT",
+            "SMTX"
+          ],
+          [
+            "GTN",
+            "AL"
+          ],
+          [
+            "BGG",
+            "USAP"
+          ],
+          [
+            "UONE",
+            "CJJD"
+          ],
+          [
+            "FIX",
+            "HSC"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "AWX",
+            "VOXX"
+          ],
+          [
+            "ODP",
+            "GSAT"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.5833333333333334,
+          "n": 12,
+          "net": 0.24337779022512093,
+          "payoff": 2.2584136586645642,
+          "rate": 0.3333333333333333,
+          "severe": 4
+        },
+        "relativeReduction": 1.0,
+        "sufficient": false
+      },
+      "eligible": 132,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.8181818181818182,
+          "n": 44,
+          "net": 0.42014155181135815,
+          "payoff": 2.8345267977908284,
+          "rate": 0.09090909090909091,
+          "severe": 4
+        },
+        "excess": 0.07324303265046539,
+        "kept": {
+          "hit": 0.90625,
+          "n": 32,
+          "net": 0.49338458446182354,
+          "payoff": 7.993842102698934,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.36639649109055145,
+        "pairs": [
+          [
+            "ETM",
+            "CALX"
+          ],
+          [
+            "ESTE",
+            "TG"
+          ],
+          [
+            "VSH",
+            "HIL"
+          ],
+          [
+            "INTT",
+            "DXR"
+          ],
+          [
+            "NOVT",
+            "SMTX"
+          ],
+          [
+            "GTN",
+            "AL"
+          ],
+          [
+            "BGG",
+            "USAP"
+          ],
+          [
+            "UONE",
+            "CJJD"
+          ],
+          [
+            "FIX",
+            "HSC"
+          ],
+          [
+            "KBAL",
+            "AROC"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "AWX",
+            "GSAT"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.5833333333333334,
+          "n": 12,
+          "net": 0.2248267980767837,
+          "payoff": 2.125469138200593,
+          "rate": 0.3333333333333333,
+          "severe": 4
+        },
+        "relativeReduction": 1.0,
+        "sufficient": false
+      }
+    },
+    "2012-raw": {
+      "base": {
+        "base": {
+          "hit": 0.9230769230769231,
+          "n": 13,
+          "net": 0.5359317077230432,
+          "payoff": 7.673477764961042,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.009842052886382291,
+        "kept": {
+          "hit": 0.875,
+          "n": 8,
+          "net": 0.5260896548366609,
+          "payoff": 8.002995492794941,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.0762594354740449,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "OTEX",
+            "AROC"
+          ],
+          [
+            "NGS",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 5,
+          "net": 0.5516789923412551,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.9230769230769231,
+          "n": 13,
+          "net": 0.5359317077230432,
+          "payoff": 7.673477764961042,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.01561189494856563,
+        "kept": {
+          "hit": 0.8888888888888888,
+          "n": 9,
+          "net": 0.5203198127744776,
+          "payoff": 7.777465270544272,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.008774280055149963,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "AROC",
+            "AL"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 4,
+          "net": 0.571058471357316,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "eligible": 39,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.9230769230769231,
+          "n": 13,
+          "net": 0.5297879870481839,
+          "payoff": 7.240815623900862,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.009802684714283916,
+        "kept": {
+          "hit": 0.875,
+          "n": 8,
+          "net": 0.5199853023339,
+          "payoff": 7.553895903054388,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.07595439803779738,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "OTEX",
+            "AROC"
+          ],
+          [
+            "NGS",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 5,
+          "net": 0.5454722825910381,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      }
+    },
+    "2012-splitAudit": {
+      "base": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.451473128160302,
+          "payoff": 4.087950244106649,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.007971575272907816,
+        "kept": {
+          "hit": 0.9,
+          "n": 10,
+          "net": 0.4435015528873942,
+          "payoff": 6.553265326020877,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.01953714165779874,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "MXC",
+            "AL"
+          ],
+          [
+            "BMRA",
+            "AROC"
+          ],
+          [
+            "FIX",
+            "MXL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.875,
+          "n": 8,
+          "net": 0.4614375972514368,
+          "payoff": 3.0753095935413755,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.451473128160302,
+          "payoff": 4.087950244106649,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.005184345873851748,
+        "kept": {
+          "hit": 0.9090909090909091,
+          "n": 11,
+          "net": 0.44628878228645025,
+          "payoff": 6.517814164897748,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.11204215361814326,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "AROC",
+            "AL"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "FIX",
+            "MXL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8571428571428571,
+          "n": 7,
+          "net": 0.4596199573906405,
+          "payoff": 3.148420061050804,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "eligible": 53,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.44566724146518255,
+          "payoff": 3.933361679996289,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.007939689003766404,
+        "kept": {
+          "hit": 0.9,
+          "n": 10,
+          "net": 0.43772755246141615,
+          "payoff": 6.176483135934005,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.01945899316947261,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "MXC",
+            "AL"
+          ],
+          [
+            "BMRA",
+            "AROC"
+          ],
+          [
+            "FIX",
+            "MXL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.875,
+          "n": 8,
+          "net": 0.4555918527198905,
+          "payoff": 2.986288084483312,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      }
+    },
+    "2012-strict": {
+      "base": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.44564177728522164,
+          "payoff": 4.036763690727405,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.017057396243572387,
+        "kept": {
+          "hit": 0.9090909090909091,
+          "n": 11,
+          "net": 0.42858438104164925,
+          "payoff": 6.2632176758087885,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.010458228186360965,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "MXC",
+            "AL"
+          ],
+          [
+            "OTEX",
+            "AROC"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8571428571428571,
+          "n": 7,
+          "net": 0.47244625709654964,
+          "payoff": 3.231629813087263,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.44564177728522164,
+          "payoff": 4.036763690727405,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.013259338307292257,
+        "kept": {
+          "hit": 0.9166666666666666,
+          "n": 12,
+          "net": 0.4323824389779294,
+          "payoff": 6.257357315716135,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.11447742860765327,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "AROC",
+            "AL"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8333333333333334,
+          "n": 6,
+          "net": 0.4721604538998061,
+          "payoff": 3.3506264180077547,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "eligible": 53,
+      "observed": {
+        "accruals": 16,
+        "buybackEffective": 7,
+        "cash": 18,
+        "conversion": 16,
+        "debtCoverage": 7,
+        "grossMargin": 13,
+        "incrementalROIC": 3,
+        "leverage": 6,
+        "liquidity": 16,
+        "noDilution": 18,
+        "profitability": 13,
+        "relativeMargin": 13,
+        "roa": 16,
+        "roaUp": 16,
+        "sustainableFCF": 16,
+        "turnover": 18
+      },
+      "omitExcess": {
+        "accruals": -0.0021402243978274615,
+        "buybackEffective": -0.013259338307292257,
+        "cash": -0.0021402243978274615,
+        "conversion": -0.0021402243978274615,
+        "debtCoverage": -0.0021402243978274615,
+        "grossMargin": -0.017057396243572387,
+        "incrementalROIC": -0.017057396243572387,
+        "leverage": -0.013259338307292257,
+        "liquidity": -0.0021402243978274615,
+        "noDilution": -0.013259338307292257,
+        "profitability": -0.017057396243572387,
+        "relativeMargin": -0.017057396243572387,
+        "roa": 0.0006470050012286066,
+        "roaUp": -0.013259338307292257,
+        "sustainableFCF": 0.0006470050012286066,
+        "turnover": -0.017057396243572387
+      },
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.8888888888888888,
+          "n": 18,
+          "net": 0.43985921597023037,
+          "payoff": 3.883730341469593,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.016989166726964378,
+        "kept": {
+          "hit": 0.9090909090909091,
+          "n": 11,
+          "net": 0.422870049243266,
+          "payoff": 5.900904034642074,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": 0.010416395315532194,
+        "pairs": [
+          [
+            "CWCO",
+            "CALX"
+          ],
+          [
+            "NGS",
+            "DXR"
+          ],
+          [
+            "LMAT",
+            "MTZ"
+          ],
+          [
+            "HELE",
+            "TG"
+          ],
+          [
+            "KIRK",
+            "FN"
+          ],
+          [
+            "MXC",
+            "AL"
+          ],
+          [
+            "OTEX",
+            "AROC"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8571428571428571,
+          "n": 7,
+          "net": 0.46655647796974575,
+          "payoff": 3.1391936280344432,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      }
+    },
+    "2013-anchored": {
+      "base": {
+        "base": {
+          "hit": 0.9230769230769231,
+          "n": 13,
+          "net": 0.12619907188946605,
+          "payoff": 4.621125389345803,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.005459746421507039,
+        "kept": {
+          "hit": 0.9090909090909091,
+          "n": 11,
+          "net": 0.12073932546795901,
+          "payoff": 4.508265606168819,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.03956089185973999,
+        "pairs": [
+          [
+            "LMAT",
+            "HWCC"
+          ],
+          [
+            "REX",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 2,
+          "net": 0.15622767720775477,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.9230769230769231,
+          "n": 13,
+          "net": 0.12619907188946605,
+          "payoff": 4.621125389345803,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.005459746421507039,
+        "kept": {
+          "hit": 0.9090909090909091,
+          "n": 11,
+          "net": 0.12073932546795901,
+          "payoff": 4.508265606168819,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.03956089185973999,
+        "pairs": [
+          [
+            "LMAT",
+            "HWCC"
+          ],
+          [
+            "REX",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 2,
+          "net": 0.15622767720775477,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "eligible": 38,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.9230769230769231,
+          "n": 13,
+          "net": 0.12169428011572764,
+          "payoff": 3.9599672508420567,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.005437907457703742,
+        "kept": {
+          "hit": 0.9090909090909091,
+          "n": 11,
+          "net": 0.1162563726580239,
+          "payoff": 3.8603820628731174,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.0394026484508615,
+        "pairs": [
+          [
+            "LMAT",
+            "HWCC"
+          ],
+          [
+            "REX",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 2,
+          "net": 0.15160277113309817,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      }
+    },
+    "2013-asFiled": {
+      "base": {
+        "base": {
+          "hit": 0.75,
+          "n": 24,
+          "net": 0.12316088768294133,
+          "payoff": 2.4362905031441215,
+          "rate": 0.041666666666666664,
+          "severe": 1
+        },
+        "excess": -0.03017027800891718,
+        "kept": {
+          "hit": 0.7222222222222222,
+          "n": 18,
+          "net": 0.09299060967402414,
+          "payoff": 2.2126493130025335,
+          "rate": 0.05555555555555555,
+          "severe": 1
+        },
+        "matchedExcess": -0.10951581436376578,
+        "pairs": [
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "LMAT",
+            "HWCC"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "AROC",
+            "BMRA"
+          ],
+          [
+            "NOVT",
+            "AL"
+          ],
+          [
+            "UUU",
+            "ASTC"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8333333333333334,
+          "n": 6,
+          "net": 0.21367172170969284,
+          "payoff": 2.403686577996592,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.33333333333333326,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.75,
+          "n": 24,
+          "net": 0.12316088768294133,
+          "payoff": 2.4362905031441215,
+          "rate": 0.041666666666666664,
+          "severe": 1
+        },
+        "excess": -0.0342819226145368,
+        "kept": {
+          "hit": 0.7222222222222222,
+          "n": 18,
+          "net": 0.08887896506840452,
+          "payoff": 1.8284057124068986,
+          "rate": 0.05555555555555555,
+          "severe": 1
+        },
+        "matchedExcess": -0.2411391611511027,
+        "pairs": [
+          [
+            "BMRA",
+            "AL"
+          ],
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "LMAT",
+            "HWCC"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "IGC",
+            "UUU"
+          ],
+          [
+            "AEY",
+            "ASTC"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8333333333333334,
+          "n": 6,
+          "net": 0.22600665552655172,
+          "payoff": 6.604929436024323,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.33333333333333326,
+        "sufficient": false
+      },
+      "eligible": 70,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.75,
+          "n": 24,
+          "net": 0.11866824863385192,
+          "payoff": 2.2682056890078495,
+          "rate": 0.041666666666666664,
+          "severe": 1
+        },
+        "excess": -0.030049597017804325,
+        "kept": {
+          "hit": 0.7222222222222222,
+          "n": 18,
+          "net": 0.0886186516160476,
+          "payoff": 2.0393499646295266,
+          "rate": 0.05555555555555555,
+          "severe": 1
+        },
+        "matchedExcess": -0.10907775154525134,
+        "pairs": [
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "LMAT",
+            "HWCC"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "AROC",
+            "BMRA"
+          ],
+          [
+            "NOVT",
+            "AL"
+          ],
+          [
+            "UUU",
+            "ASTC"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8333333333333334,
+          "n": 6,
+          "net": 0.2088170396872649,
+          "payoff": 2.2901243108335096,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.33333333333333326,
+        "sufficient": false
+      }
+    },
+    "2013-first": {
+      "base": {
+        "base": {
+          "hit": 0.75,
+          "n": 8,
+          "net": 0.07940307082301765,
+          "payoff": 3.9077443496066246,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.002738813013316757,
+        "kept": {
+          "hit": 0.7142857142857143,
+          "n": 7,
+          "net": 0.07666425780970089,
+          "payoff": 4.023676553948499,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.11546928544822055,
+        "pairs": [
+          [
+            "BRN",
+            "TCCO"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 1,
+          "net": 0.09857476191623493,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.75,
+          "n": 8,
+          "net": 0.07940307082301765,
+          "payoff": 3.9077443496066246,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": 0.01709583559032994,
+        "kept": {
+          "hit": 0.8333333333333334,
+          "n": 6,
+          "net": 0.09649890641334759,
+          "payoff": 7.0542144723277245,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.009048039280641684,
+        "pairs": [
+          [
+            "BRN",
+            "TCCO"
+          ],
+          [
+            "AEY",
+            "UUU"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.5,
+          "n": 2,
+          "net": 0.02811556405202781,
+          "payoff": 2.327971244826934,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "eligible": 24,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.75,
+          "n": 8,
+          "net": 0.0750854628659861,
+          "payoff": 3.3217560799694894,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.0027278577722406744,
+        "kept": {
+          "hit": 0.7142857142857143,
+          "n": 7,
+          "net": 0.07235760509374542,
+          "payoff": 3.423845894207453,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.11500740876922988,
+        "pairs": [
+          [
+            "BRN",
+            "TCCO"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 1,
+          "net": 0.09418046727167084,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      }
+    },
+    "2013-market": {
+      "base": {
+        "base": {
+          "hit": 0.8113207547169812,
+          "n": 53,
+          "net": 0.21826980419938108,
+          "payoff": 4.059100979174811,
+          "rate": 0.018867924528301886,
+          "severe": 1
+        },
+        "excess": -0.048129525596345674,
+        "kept": {
+          "hit": 0.7894736842105263,
+          "n": 38,
+          "net": 0.1701402786030354,
+          "payoff": 3.30853376109724,
+          "rate": 0.02631578947368421,
+          "severe": 1
+        },
+        "matchedExcess": -0.20701291013252485,
+        "pairs": [
+          [
+            "NOG",
+            "EMKR"
+          ],
+          [
+            "VSH",
+            "BMRA"
+          ],
+          [
+            "SCHN",
+            "VOXX"
+          ],
+          [
+            "SYKE",
+            "BASI"
+          ],
+          [
+            "ETM",
+            "MHO"
+          ],
+          [
+            "IGC",
+            "GSAT"
+          ],
+          [
+            "IEC",
+            "HIL"
+          ],
+          [
+            "BGG",
+            "ESTE"
+          ],
+          [
+            "BRN",
+            "USAP"
+          ],
+          [
+            "KBAL",
+            "ASYS"
+          ],
+          [
+            "SMTX",
+            "WPX"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "OFIX",
+            "AL"
+          ],
+          [
+            "SSY",
+            "TAIT"
+          ],
+          [
+            "UUU",
+            "CJJD"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8666666666666667,
+          "n": 15,
+          "net": 0.3401979357101234,
+          "payoff": 5.914691517293361,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.39473684210526305,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.8113207547169812,
+          "n": 53,
+          "net": 0.21826980419938108,
+          "payoff": 4.059100979174811,
+          "rate": 0.018867924528301886,
+          "severe": 1
+        },
+        "excess": -0.06880353508024509,
+        "kept": {
+          "hit": 0.8108108108108109,
+          "n": 37,
+          "net": 0.149466269119136,
+          "payoff": 2.3856960096953546,
+          "rate": 0.02702702702702703,
+          "severe": 1
+        },
+        "matchedExcess": -0.23705802866614453,
+        "pairs": [
+          [
+            "NOG",
+            "EMKR"
+          ],
+          [
+            "ESE",
+            "ELSE"
+          ],
+          [
+            "KRO",
+            "GNE"
+          ],
+          [
+            "SCHN",
+            "VOXX"
+          ],
+          [
+            "BMRA",
+            "AL"
+          ],
+          [
+            "SYKE",
+            "BASI"
+          ],
+          [
+            "ETM",
+            "MHO"
+          ],
+          [
+            "IGC",
+            "GSAT"
+          ],
+          [
+            "IEC",
+            "HIL"
+          ],
+          [
+            "BGG",
+            "ESTE"
+          ],
+          [
+            "BRN",
+            "USAP"
+          ],
+          [
+            "KBAL",
+            "ASYS"
+          ],
+          [
+            "SMTX",
+            "WPX"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "AWX",
+            "UUU"
+          ],
+          [
+            "SSY",
+            "CJJD"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8125,
+          "n": 16,
+          "net": 0.37737797907244786,
+          "payoff": 13.688347318428605,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.43243243243243246,
+        "sufficient": false
+      },
+      "eligible": 159,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.8113207547169812,
+          "n": 53,
+          "net": 0.21339672986542357,
+          "payoff": 3.7857291022977106,
+          "rate": 0.018867924528301886,
+          "severe": 1
+        },
+        "excess": -0.047937007686863986,
+        "kept": {
+          "hit": 0.7894736842105263,
+          "n": 38,
+          "net": 0.1654597221785596,
+          "payoff": 3.0774045824148275,
+          "rate": 0.02631578947368421,
+          "severe": 1
+        },
+        "matchedExcess": -0.20618485932170497,
+        "pairs": [
+          [
+            "NOG",
+            "EMKR"
+          ],
+          [
+            "VSH",
+            "BMRA"
+          ],
+          [
+            "SCHN",
+            "VOXX"
+          ],
+          [
+            "SYKE",
+            "BASI"
+          ],
+          [
+            "ETM",
+            "MHO"
+          ],
+          [
+            "IGC",
+            "GSAT"
+          ],
+          [
+            "IEC",
+            "HIL"
+          ],
+          [
+            "BGG",
+            "ESTE"
+          ],
+          [
+            "BRN",
+            "USAP"
+          ],
+          [
+            "KBAL",
+            "ASYS"
+          ],
+          [
+            "SMTX",
+            "WPX"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "OFIX",
+            "AL"
+          ],
+          [
+            "SSY",
+            "TAIT"
+          ],
+          [
+            "UUU",
+            "CJJD"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8666666666666667,
+          "n": 15,
+          "net": 0.33483714933881237,
+          "payoff": 5.5298264516387805,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.39473684210526305,
+        "sufficient": false
+      }
+    },
+    "2013-raw": {
+      "base": {
+        "base": {
+          "hit": 0.8125,
+          "n": 16,
+          "net": 0.13276523783336985,
+          "payoff": 6.996847146629111,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.009574222826966086,
+        "kept": {
+          "hit": 0.7857142857142857,
+          "n": 14,
+          "net": 0.12319101500640377,
+          "payoff": 6.764904554112289,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.13045096091401104,
+        "pairs": [
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "AROC",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 2,
+          "net": 0.19978479762213253,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.8125,
+          "n": 16,
+          "net": 0.13276523783336985,
+          "payoff": 6.996847146629111,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.009574222826966086,
+        "kept": {
+          "hit": 0.7857142857142857,
+          "n": 14,
+          "net": 0.12319101500640377,
+          "payoff": 6.764904554112289,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.13045096091401104,
+        "pairs": [
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "AROC",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 2,
+          "net": 0.19978479762213253,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      },
+      "eligible": 48,
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.8125,
+          "n": 16,
+          "net": 0.1282341814221731,
+          "payoff": 5.8566314645583155,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "excess": -0.009535925974031814,
+        "kept": {
+          "hit": 0.7857142857142857,
+          "n": 14,
+          "net": 0.11869825544814129,
+          "payoff": 5.65775997825106,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "matchedExcess": -0.129929157593204,
+        "pairs": [
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "AROC",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 1.0,
+          "n": 2,
+          "net": 0.1949856632403959,
+          "payoff": null,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": null,
+        "sufficient": false
+      }
+    },
+    "2013-strict": {
+      "base": {
+        "base": {
+          "hit": 0.75,
+          "n": 24,
+          "net": 0.1034263072787642,
+          "payoff": 2.0993249442321917,
+          "rate": 0.041666666666666664,
+          "severe": 1
+        },
+        "excess": 0.002062102189370016,
+        "kept": {
+          "hit": 0.7368421052631579,
+          "n": 19,
+          "net": 0.10548840946813422,
+          "payoff": 2.389716612081874,
+          "rate": 0.05263157894736842,
+          "severe": 1
+        },
+        "matchedExcess": 0.06918578262931671,
+        "pairs": [
+          [
+            "FIX",
+            "HWCC"
+          ],
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "AROC",
+            "BMRA"
+          ],
+          [
+            "NOVT",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8,
+          "n": 5,
+          "net": 0.09559031895915812,
+          "payoff": 1.2769409092016761,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.26315789473684204,
+        "sufficient": false
+      },
+      "core": {
+        "base": {
+          "hit": 0.75,
+          "n": 24,
+          "net": 0.1034263072787642,
+          "payoff": 2.0993249442321917,
+          "rate": 0.041666666666666664,
+          "severe": 1
+        },
+        "excess": -0.0018331400685854121,
+        "kept": {
+          "hit": 0.7368421052631579,
+          "n": 19,
+          "net": 0.10159316721017879,
+          "payoff": 1.9747239107832162,
+          "rate": 0.05263157894736842,
+          "severe": 1
+        },
+        "matchedExcess": -0.10823687489287503,
+        "pairs": [
+          [
+            "BMRA",
+            "AL"
+          ],
+          [
+            "FIX",
+            "HWCC"
+          ],
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "IGC",
+            "UUU"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8,
+          "n": 5,
+          "net": 0.11039223953938879,
+          "payoff": 3.5088204412571176,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.26315789473684204,
+        "sufficient": false
+      },
+      "eligible": 70,
+      "observed": {
+        "accruals": 22,
+        "buybackEffective": 9,
+        "cash": 24,
+        "conversion": 22,
+        "debtCoverage": 9,
+        "grossMargin": 19,
+        "incrementalROIC": 4,
+        "leverage": 8,
+        "liquidity": 22,
+        "noDilution": 24,
+        "profitability": 19,
+        "relativeMargin": 18,
+        "roa": 22,
+        "roaUp": 22,
+        "sustainableFCF": 22,
+        "turnover": 23
+      },
+      "omitExcess": {
+        "accruals": 0.00030519230937067765,
+        "buybackEffective": 0.002062102189370016,
+        "cash": -0.006234563657909517,
+        "conversion": 0.00030519230937067765,
+        "debtCoverage": -0.0036534081215457426,
+        "grossMargin": -0.0011938785787183048,
+        "incrementalROIC": 0.002062102189370016,
+        "leverage": -0.0036534081215457426,
+        "liquidity": -0.002299015441858371,
+        "noDilution": 0.002062102189370016,
+        "profitability": 0.00365877918190341,
+        "relativeMargin": 0.002062102189370016,
+        "roa": 0.002062102189370016,
+        "roaUp": -0.0011938785787183048,
+        "sustainableFCF": -0.0036534081215457426,
+        "turnover": -0.006234563657909517
+      },
+      "passed": false,
+      "stress": {
+        "base": {
+          "hit": 0.75,
+          "n": 24,
+          "net": 0.09901260647219508,
+          "payoff": 1.9477226694179623,
+          "rate": 0.041666666666666664,
+          "severe": 1
+        },
+        "excess": 0.0020538537888774855,
+        "kept": {
+          "hit": 0.7368421052631579,
+          "n": 19,
+          "net": 0.10106646026107256,
+          "payoff": 2.2068657551067847,
+          "rate": 0.05263157894736842,
+          "severe": 1
+        },
+        "matchedExcess": 0.06890903977609694,
+        "pairs": [
+          [
+            "FIX",
+            "HWCC"
+          ],
+          [
+            "OFIX",
+            "MHO"
+          ],
+          [
+            "REX",
+            "TCCO"
+          ],
+          [
+            "AROC",
+            "BMRA"
+          ],
+          [
+            "NOVT",
+            "AL"
+          ]
+        ],
+        "passed": false,
+        "rejected": {
+          "hit": 0.8,
+          "n": 5,
+          "net": 0.09120796207446065,
+          "payoff": 1.2009719367595928,
+          "rate": 0.0,
+          "severe": 0
+        },
+        "relativeReduction": -0.26315789473684204,
+        "sufficient": false
+      }
+    }
+  }
+}

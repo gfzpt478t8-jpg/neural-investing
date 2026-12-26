@@ -1,0 +1,32 @@
+{
+  "universe": "Exclude earlier market issuers, symbols, G12 old/new and G14 lists. Primary also excludes all prior forecast CIKs. Report raw exclusions, first-appearance-only and broader market-only separately. No estimates fit on returns.",
+  "windows": [
+    [
+      "2012-08-30",
+      "2012-08-31",
+      "2012-09-04",
+      "2013-08-30"
+    ],
+    [
+      "2013-08-29",
+      "2013-08-30",
+      "2013-09-03",
+      "2013-11-29"
+    ]
+  ],
+  "limits": "Unequal windows evaluated separately. Later ticker archive favors survivors. Split-adjusted close times reported shares approximates market cap. June 2013 SEC anchor used only in second window. Report anchored subset. Do not annualize.",
+  "eligibility": "Latest published FY within 450 days, nonfinancial positive sales, assets and common book, positive shares or weighted fallback. Top third book to price rounded up. Reallocate capital equally across retained companies.",
+  "score": "Equal votes for nine Piotroski-style signals (end assets and weighted share proxy), gross profitability above peers, accruals below 5% of assets, positive incremental after-tax ROIC above 10% when reinvesting, current debt coverage, positive FCF in both years, buyback without dilution and relative operating margin change. Missing neutral. SIC2 peers with >=3 else eligible universe. Retain at least half positive among >=6 observed.",
+  "minObserved": 6,
+  "costBps": [
+    10,
+    30
+  ],
+  "severe": -0.2,
+  "reduction": 0.3,
+  "tests": "Require positive after-cost excess vs unfiltered value, improved mean gain / absolute mean loss, 30% relative reduction in severe terminal loss incidence, positive within valuation-pair retained minus rejected. Both periods and costs. Require >=5 baseline severe events per window, >=5 matched pairs, and both winners and losers. Undefined ratios cannot pass. Compare nine-signal rule alone and leave-one-signal-out. No portfolio changes.",
+  "providers": "financeapis.dev get_fundamentals_series annual revenue raw firstReported, matching original accession and period. Eight initial managers plus seven selected for Q2 coverage, not representative. Reconcile financeapis.dev get_13f_holdings raw Q2 2013 with FormThirteen Q3 shares less changes for Q2 verification only. No holdings vote enters scoring. No 2012 coverage inferred.",
+  "variants": "strict excludes forecast and prior market names. raw also removes historical operating panel. first removes all earlier strict eligible CIKs before ranking. market excludes prior market names only. asFiled restores original unit errors. splitAudit applies later June split scales retrospectively and is never evidence for selection. anchored limits 2013 to SEC-linked names.",
+  "units": "Two extreme book yields traced to weighted shares in thousands. Check scaled count against reported EPS and use FY SharesOutstanding EquityComponents=CommonStock from original filing instead. Preserve uncorrected sensitivity.",
+  "limitations": "Book, income and leverage fields may be incomplete. Debt and buybacks use disclosed proxies. Current debt coverage uses cash plus CFO. Incremental ROIC assumes 25 percent tax and positive capital additions. Coverage insufficient for stand-alone conclusions about rare fields. First window near twelve months, second near three, not a forward paper trial."
+}
