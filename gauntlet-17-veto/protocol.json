@@ -1,0 +1,15 @@
+{
+ "formation":[2014,2015,2016,2017,2018],
+ "primary":"Archive-matched nonfinancial issuers with positive assets, sales and common equity, most recent original FY 10-K filed Jan-Mar with year-end within 450 days. March close for book yield using prior Dec SEC 13F price anchors, adjusted for subsequent movement. Highest third positive book yields per year rounded up. Equal allocation across accepted names. April close to following April adjusted close. No tuning.",
+ "flags":["burn","dilution","coverage","roic","accrual","industry"],
+ "burn":"Operating cash flow below capex in both years.",
+ "dilution":"Negative operating profit and >5% weighted share growth.",
+ "coverage":"Positive reported current debt exceeds cash plus operating cash flow.",
+ "roic":"After-tax EBIT (75%) / positive invested capital (equity plus debt less cash) down at least 10 percentage points and now below 5%.",
+ "accrual":"Positive net profit with negative operating cash flow, or net income minus operating cash flow above 10% of assets.",
+ "industry":"SIC2 median sales growth below zero AND median EBIT margin falling, at least five peers excluding self, own sales contracting. Proxy for structural deterioration.",
+ "unknown":"Unknown votes cannot veto. Primary rejects on any true flag. Two or more, individual vetoes and omit-one analyses diagnostic only.",
+ "loss":-0.20,"bps":[10,30],"minLossIssuers":100,"minReduction":0.30,
+ "gate":"At least 100 unique severe-loss CIKs among cheap stocks. Require 30% relative reduction in loss incidence, higher mean annual net return, higher average gain to average loss and positive same-year, same-valuation-band excess at both costs. Require directionally positive excess and lower risk in 2017-18. No promotion on failed checks.",
+ "limits":"Later symbol archive favors survivors. Supplemental exit events and incomplete returns are never counted as realized severe losses. 2017-18 are frozen temporal checks, earlier Gauntlets studied overlapping years. Separate results excluding prior G09/G15 and G16 issuers. No changes to paper holdings."
+}

@@ -1,0 +1,7 @@
+{
+  "capex": "financeapis.dev get_fundamentals_series annual capex raw limit 30 firstReported. Diagnostic for original severe burn cases only. Compare exact accession and period. 54 of 56 requested issuers returned series. No API value used to tune signals.",
+  "providers": "Q4 holdings from financeapis.dev get_13f_holdings raw topN 500 and FormThirteen by manager and year. Exclude mismatched pairs. Holdings sensitivity only. SEC archive anchors determine December price.",
+  "prior": "Union of G09 universe and G16 audit CIKs; G15 is a subset of G09. Other earlier study and training exposures possible.",
+  "filings": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/{year}q1.zip",
+  "eventScope": "Hand-checked distress events, not representative. No imputed returns on early exits. Coverage and audit retain the original rankings."
+}

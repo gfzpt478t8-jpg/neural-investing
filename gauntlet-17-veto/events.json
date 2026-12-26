@@ -1,0 +1,122 @@
+[
+  {
+    "cik": "96289",
+    "ticker": "RSH",
+    "name": "RadioShack",
+    "date": "2015-02-05",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/96289/000119312515117783/d902146d8k.htm",
+    "reason": "Bankruptcy court approved a Section 363 store and inventory sale.",
+    "saleDate": "2015-04-01",
+    "saleBuyer": "General Wireless and Sprint Solutions",
+    "saleSource": "https://www.sec.gov/Archives/edgar/data/96289/000119312515117783/d902146d8k.htm"
+  },
+  {
+    "cik": "1060990",
+    "ticker": "KWK",
+    "name": "Quicksilver Resources",
+    "date": "2015-03-17",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/1060990/000106099016000141/kwk8-k20160518ex992.htm",
+    "reason": "Chapter 11 followed by a court-approved sale of oil and gas assets.",
+    "saleDate": "2016-04-06",
+    "saleBuyer": "BlueStone",
+    "saleSource": "https://www.sec.gov/Archives/edgar/data/1060990/000106099016000141/kwk8-k20160518ex992.htm"
+  },
+  {
+    "cik": "1037676",
+    "ticker": "ACI",
+    "name": "Arch Coal",
+    "date": "2016-01-11",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/1037676/000110465916089091/a16-1432_28k.htm",
+    "reason": "Chapter 11 filing prompted NYSE delisting proceedings."
+  },
+  {
+    "cik": "1064728",
+    "ticker": "BTU",
+    "name": "Peabody Energy",
+    "date": "2016-04-13",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/1064728/000119312516539191/d119913dex9911.htm",
+    "reason": "Parent and most US entities filed for Chapter 11."
+  },
+  {
+    "cik": "77159",
+    "ticker": "PVA",
+    "name": "Penn Virginia",
+    "date": "2016-05-12",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/77159/000119312516587951/d176838d8k.htm",
+    "reason": "Parent and subsidiaries filed for Chapter 11."
+  },
+  {
+    "cik": "1349436",
+    "ticker": "SD",
+    "name": "SandRidge Energy",
+    "date": "2016-05-16",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/1349436/000119312516591230/d168990d8k.htm",
+    "reason": "Parent and subsidiaries filed for Chapter 11."
+  },
+  {
+    "cik": "106455",
+    "ticker": "WLB",
+    "name": "Westmoreland Coal",
+    "date": "2018-10-09",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/106455/000119312518295931/d636053dex991.htm",
+    "reason": "Chapter 11 to implement a restructuring agreement."
+  },
+  {
+    "cik": "1310067",
+    "ticker": "SHLD",
+    "name": "Sears Holdings",
+    "date": "2018-10-15",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/1628063/000156459019005521/srg-ex991_6.htm",
+    "reason": "Landlord Seritage reported the petition and acquisition of stores and other assets.",
+    "saleDate": "2019-02-11",
+    "saleBuyer": "Transform Holdco",
+    "saleSource": "https://www.sec.gov/Archives/edgar/data/1628063/000156459019005521/srg-ex991_6.htm"
+  },
+  {
+    "cik": "754737",
+    "ticker": "SCG",
+    "name": "SCANA",
+    "date": "2019-01-01",
+    "kind": "merger",
+    "source": "https://www.sec.gov/Archives/edgar/data/91882/000119312519000654/d678679d8k.htm",
+    "reason": "Dominion Energy acquired SCANA following a failed nuclear expansion. No bankruptcy or forced sale inferred.",
+    "contextSource": "https://www.sec.gov/newsroom/press-releases/2020-44",
+    "indexExit": "2019-01-02",
+    "indexReason": "acquired",
+    "indexSource": "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/845559_firstrepscan5.pdf"
+  },
+  {
+    "cik": "1004980",
+    "ticker": "PCG",
+    "name": "PG&E Corporation",
+    "date": "2019-01-29",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/1004980/000119312519019657/d700325d8k.htm",
+    "reason": "Parent and utility filed for Chapter 11 after S&P removal.",
+    "indexExit": "2019-01-18",
+    "indexReason": "bankruptcy",
+    "indexSource": "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/856358_pcg456.pdf"
+  },
+  {
+    "cik": "1282266",
+    "ticker": "WIN",
+    "name": "Windstream Holdings",
+    "date": "2019-02-25",
+    "kind": "chapter11",
+    "source": "https://www.sec.gov/Archives/edgar/data/1282266/000128226619000005/exhibit991pressreleasedate.htm",
+    "reason": "Chapter 11 after an adverse bond covenant ruling. Nasdaq subsequently delisted the shares.",
+    "delistDate": "2019-04-12",
+    "delistSource": "https://www.sec.gov/Archives/edgar/data/1354457/000135445719000177/windelistreason.txt",
+    "indexExit": "2015-04-07",
+    "indexReason": "market cap",
+    "indexSource": "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/161552_game4win500odeiecho6cjes.pdf"
+  }
+]
