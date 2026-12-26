@@ -1,0 +1,35 @@
+{
+  "financeapis": {
+    "revenue": {
+      "ticker": [
+        "AMD",
+        "NVDA",
+        "QCOM",
+        "TXN",
+        "INTC",
+        "MU"
+      ],
+      "metric": "revenue",
+      "periodicity": "quarterly",
+      "limit": 60,
+      "layout": [
+        "periodEnd",
+        "filingId",
+        "firstReportedValue",
+        "filedDate",
+        "restated"
+      ]
+    },
+    "earnings_exhibit": {
+      "accession": "0000002488-17-000096",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248817000096/q117991.htm",
+      "reportedUsdMillions": 984
+    }
+  },
+  "formthirteen": "https://formthirteen.com/api/v1/edgar/forms/13f/holdings/0001103804/{year}-Q2/{year}-Q3",
+  "baseline": "Gauntlet 09, b07d3690525354001eee27c4ea9e3376c5d652e0. Prior December company-years, historical price labels.",
+  "prior_holdings": "Restore 09 and 11 from 4088ecd81d7a253996406e68eb3321329604acef then run python context.py .. for prior Q3 Viking Global top 20.",
+  "forecast": "https://github.com/dylan-jeon/earnings-surprise-analysis",
+  "news": "https://www.kaggle.com/datasets/miguelaenlle/massive-stock-news-analysis-db-for-nlpbacktests",
+  "study": "https://rpc.cfainstitute.org/research/financial-analysts-journal/2006/post-earnings-announcement-drift-the-role-of-revenue-surprises"
+}

@@ -1,0 +1,6 @@
+{
+  "population":"NVDA, AMD, INTC, QCOM, TXN, MU. Purposive semiconductor sample, conditional on issuer history, not representative. Retrieve SEC 8-K Item 2.02 filings with event dates from October 2013 through December 2025. Actual results dated 2014 through 2025.",
+  "forecast":"Original next-quarter consolidated revenue guidance (GAAP where distinguished), USD millions. Accept explicit intervals and midpoints with numerical tolerance or a quantitative percentage change from same-basis prior sales. No segment or annual figures. Exclude guidance revisions as forecasts. Never replace an original forecast with a later revision.",
+  "actual":"First original quarterly consolidated reported revenue per earnings release, in USD millions. Prefer precise statement totals to rounded leads. Exclude preliminaries and special updates from ordinary quarterly release sequence. Compare consecutive ordinary earnings releases separated by 62 to 122 calendar days with earlier guidance filed before the report date. Require identifiable basis. Missing numbers stay missing.",
+  "timing":"Release dates use 8-K report dates cross-checked against release dates. Record filing dates separately. Preserve all accessions and notes on exclusions. Extract before examining market returns."
+}
