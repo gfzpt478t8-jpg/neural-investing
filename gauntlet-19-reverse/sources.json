@@ -1,0 +1,7 @@
+{
+  "inputs": "Use G17 and G18 frozen SEC accounting, 13F and price snapshots. Later ticker archives favor survivors. Analyst expectations are unobserved. Full offline replay: sh gauntlet-19-reverse/run.sh.",
+  "finance": "financeapis.dev get_fundamentals_series annual revenue raw firstReported, limit 30. Check the original accession and period for selected validation investments. SEC consolidated figures always used. For ALK FY2017 the API reports zero while the original 10-K confirms USD 7933 million.",
+  "alk": "https://www.sec.gov/Archives/edgar/data/766421/000076642118000015/alk10-k123117.htm",
+  "ownership": "FormThirteen Q3/Q4 pairs and financeapis.dev get_13f_holdings raw topN 500. Use only confirmed Q4 holdings for diagnostics. Additional live data absent for 0001067983 2014-16 and 0001061165 2015. Total counts include legacy 2014 formation data.",
+  "comparisons": "Membership in a later holdout is relative to the reference. Earlier Gauntlets reused years and issuers. NewLater and jointUnseen require absence from all 2015-16 evaluation cohorts. AUC is for the model-dependent EV hurdle and shares current price with the predictor. Positive-return AUC is separate."
+}
