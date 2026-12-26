@@ -1,0 +1,152 @@
+{
+  "DIA": {
+    "index": "Dow Jones Industrial Average",
+    "announced": "2013-09-10",
+    "rebalanceClose": "2013-09-20",
+    "effective": "2013-09-23",
+    "before": "2013-04-30",
+    "after": "2013-10-31",
+    "announcement": "https://press.spglobal.com/2013-09-10-Goldman-Sachs-Visa-Nike-Set-to-Join-the-Dow-Jones-Industrial-Average",
+    "preSource": "https://www.sec.gov/Archives/edgar/data/1041130/000119312513274592/d519263dn30d.htm",
+    "postSource": "https://www.sec.gov/Archives/edgar/data/1041130/000119312513486376/d643100dn30d.htm",
+    "positions": {
+      "BAC": {
+        "cik": "70858",
+        "issuer": "Bank of America",
+        "sharesBefore": 6311702,
+        "absentAfter": true,
+        "explicitDisposition": false,
+        "halfYearSalesUSD": null,
+        "priorMarket": true,
+        "g12Universe": false,
+        "priorForecast": true
+      },
+      "HPQ": {
+        "cik": "47217",
+        "issuer": "Hewlett-Packard",
+        "sharesBefore": 6311702,
+        "absentAfter": true,
+        "explicitDisposition": false,
+        "halfYearSalesUSD": null,
+        "priorMarket": true,
+        "g12Universe": false,
+        "priorForecast": true
+      },
+      "AA": {
+        "cik": null,
+        "issuer": "Alcoa Inc.",
+        "sharesBefore": 6311702,
+        "absentAfter": true,
+        "explicitDisposition": false,
+        "halfYearSalesUSD": null,
+        "priorMarket": true,
+        "g12Universe": false,
+        "priorForecast": null
+      }
+    },
+    "caveat": "All three prior ticker exclusions apply. Historical AA differs from modern Alcoa Corporation. N-30D schedules establish disappearance, without trade records. Use the later filing only for retrospective verification."
+  },
+  "IJR": {
+    "index": "S&P SmallCap 600",
+    "announced": "2026-09-04",
+    "rebalanceClose": "2026-09-18",
+    "effective": "2026-09-21",
+    "before": "2026-06-30",
+    "after": "2026-09-30",
+    "postFiled": "2026-12-02",
+    "announcement": "https://press.spglobal.com/2026-09-04-Bloom-Energy,-Illumina,-and-Everpure-Set-to-Join-S-P-500-Others-to-Join-S-P-100,-S-P-MidCap-400,-and-S-P-SmallCap-600",
+    "preSource": "https://www.sec.gov/Archives/edgar/data/1100663/000094040026035007/252050BR063026.htm",
+    "postSource": "https://www.sec.gov/Archives/edgar/data/1100663/000119312526484767/d346156dncsrs.htm",
+    "positions": {
+      "NABL": {
+        "cik": "1834488",
+        "issuer": "N-able",
+        "sharesBefore": 4569335,
+        "absentAfter": true,
+        "explicitDisposition": false,
+        "halfYearSalesUSD": null,
+        "priorMarket": false,
+        "g12Universe": false,
+        "priorForecast": false
+      },
+      "SHEN": {
+        "cik": "354963",
+        "issuer": "Shenandoah Telecommunications",
+        "sharesBefore": 2767466,
+        "absentAfter": true,
+        "explicitDisposition": false,
+        "halfYearSalesUSD": null,
+        "priorMarket": false,
+        "g12Universe": true,
+        "priorForecast": true
+      },
+      "MATW": {
+        "cik": "63296",
+        "issuer": "Matthews International",
+        "sharesBefore": 1880558,
+        "absentAfter": true,
+        "explicitDisposition": true,
+        "halfYearSalesUSD": 43779570,
+        "priorMarket": false,
+        "g12Universe": true,
+        "priorForecast": true
+      },
+      "VRRM": {
+        "cik": "1682745",
+        "issuer": "Verra Mobility",
+        "sharesBefore": 9155556,
+        "absentAfter": true,
+        "explicitDisposition": true,
+        "halfYearSalesUSD": 39902769,
+        "priorMarket": false,
+        "g12Universe": false,
+        "priorForecast": false
+      },
+      "FBRT": {
+        "cik": "1562528",
+        "issuer": "Franklin BSP Realty Trust",
+        "sharesBefore": 4638625,
+        "absentAfter": true,
+        "explicitDisposition": true,
+        "halfYearSalesUSD": 41663279,
+        "priorMarket": false,
+        "g12Universe": false,
+        "priorForecast": false
+      },
+      "NXRT": {
+        "cik": "1620393",
+        "issuer": "NexPoint Residential Trust",
+        "sharesBefore": 1321268,
+        "absentAfter": true,
+        "explicitDisposition": true,
+        "halfYearSalesUSD": 31583561,
+        "priorMarket": false,
+        "g12Universe": false,
+        "priorForecast": false
+      },
+      "AMSF": {
+        "cik": "1018979",
+        "issuer": "AMERISAFE",
+        "sharesBefore": 1126514,
+        "absentAfter": true,
+        "explicitDisposition": true,
+        "halfYearSalesUSD": 32177203,
+        "priorMarket": false,
+        "g12Universe": false,
+        "priorForecast": false
+      },
+      "CCOI": {
+        "cik": "1158324",
+        "issuer": "Cogent Communications Holdings",
+        "sharesBefore": 2879118,
+        "absentAfter": true,
+        "explicitDisposition": true,
+        "halfYearSalesUSD": 55974086,
+        "priorMarket": false,
+        "g12Universe": false,
+        "priorForecast": true
+      }
+    },
+    "caveat": "Exclude CORT and EAT because they joined the MidCap 400. All eight other exits disappeared from the IJR schedule. Six have explicit disposition evidence in the IJR Affiliates table, footnote (b). Proceeds cover April through September including transactions outside the rebalance. Null means no issuer-level proceeds verified. No exact trade dates, execution methods or causal attribution. Post-filing confirmation was unavailable at the rebalance."
+  }
+}
