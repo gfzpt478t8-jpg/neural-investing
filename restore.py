@@ -13,6 +13,8 @@ def restore(version: str, digest: str) -> None:
     if sha256(archive).hexdigest() != digest:
         raise ValueError(f"{name} checksum mismatch")
     dest = ROOT / f"gauntlet-{version}"
+    if version == "10":
+        dest = dest / "valuation"
     with ZipFile(BytesIO(archive)) as bundle:
         for record in bundle.infolist():
             path = dest / record.filename
