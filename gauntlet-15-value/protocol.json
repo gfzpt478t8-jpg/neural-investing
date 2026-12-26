@@ -1,0 +1,45 @@
+{
+  "source": "https://www.safalniveshak.com/wp-content/uploads/2012/07/What-Has-Worked-In-Investing.pdf",
+  "primary": [
+    "book",
+    "earnings",
+    "cash"
+  ],
+  "diagnostic": [
+    "cfo",
+    "size",
+    "composite",
+    "buyback",
+    "cluster",
+    "clusterValue",
+    "ncav",
+    "losers60",
+    "losers36"
+  ],
+  "primaryHorizon": 5,
+  "horizons": [
+    1,
+    3,
+    5
+  ],
+  "sidesBps": [
+    10,
+    30
+  ],
+  "fraction": 0.1,
+  "maxAge": 450,
+  "repurchaseYield": 0.05,
+  "ncavPrice": 0.66,
+  "reversalCount": 35,
+  "formation": "April end, G09 December membership carried forward, positive yields, rank each separately. Freeze names, equalize survivors annually. Composite averages three percentile ranks.",
+  "secondary": "December G09. ClusterValue requires at least one primary top quintile. Static positions. Compare screens to eligible pool, reversal to past winners.",
+  "gate": "Require positive five-year cheap minus expensive AND cheap minus universe after stress costs, over half of cohorts beating universe, positive spread excluding each formation year and at least five disjoint five-year cohorts. No portfolio actions.",
+  "universe": "Historical G09 subset, 3203 of 5545 December company-years, 3157 remaining at April entry. Approximate capitalization rolls December price forward with splits. Most recent available annual in extracts only. Absent preferred balance treated as zero.",
+  "measures": "Average cumulative percent across formation years. Spread in percentage points between separately costed long-only portfolios. Secondary screens use pool as comparator except reversals. Excess vs eligible pool. Industry adjustment static gross. Last index mark then cash until reset or horizon. ADT Apr 2016 and SCG Dec 2018 have only entry mark.",
+  "sources": {
+    "published": "Tables 8 and 25, rows from 1968 in chronological order. Columns 1,3,5 years where mature.",
+    "finance13": "financeapis.dev get_13f_holdings raw Q3 2014-24 CIK 0000732905 SH excluding options. Compare FormThirteen by accession and CUSIP. G13 conservative company matches only.",
+    "finance": "financeapis.dev get_insider_transactions P Sep21-Dec20 first page, diagnostic only. Incomplete pages, filing errors and rate limits. SEC bulk is authoritative for all 91 clusters.",
+    "buyback": "Gross reported repurchases over market cap. Missing tag is not a positive signal."
+  }
+}
