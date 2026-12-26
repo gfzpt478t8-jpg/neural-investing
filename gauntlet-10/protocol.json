@@ -1,0 +1,10 @@
+{
+  "source": "b07d3690525354001eee27c4ea9e3376c5d652e0",
+  "replay": "python3 restore.py 09 && sh gauntlet-10/run.sh",
+  "design": "Retrospective G09 main issuers. Calendar 2015-2025 annual spread, unit long and short, 10bp entry and exit on both legs. No financing, borrow or market impact. Zero cash comparator. Same price hurdle with persistence as simple rule.",
+  "controls": "Shapley changes in annual rank IC and spread across all 128 control subsets. IC ranks weights rounded to 10 decimals to tie numerical zeros. Industry is a block. Remaining controls are cap, margin, growth, EBIT/EV, momentum, negative net debt/cap. All columns use G09 definitions.",
+  "selection": "Equal-weight extreme ranks per side, round count up. Magnitude of rank extremity proxies confidence. Hedging uses the whole sample. Annual t intervals assume independent years. One-sided Bonferroni lower limits cover 12 portfolios vs cash and vs matched simple, within grid only. Industry-only and gross decomposition are follow-ups. Stress 30bp or 25% adverse exit marks separately.",
+  "payoffs": "Use observed relative upside mass divided by downside mass by signal quintile, minimum three mature years. Test against annual universe mean, equal-year scoring. No tuning.",
+  "decision": "No promotion. Preserve paper portfolio. All historical years reused. No untouched validation claim.",
+  "future_test": "Freeze full G09 and hedged decile vs persistence for post-2026 formations on previously unscored issuers outside training and G09. Do not select again on these results. Require positive paired and absolute lower limits after costs and original G09 deployment gates. No orders."
+}
