@@ -1,0 +1,18 @@
+{
+ "formation":[2014,2015,2016,2017,2018,2019],
+ "cutoff":"Original Q1 FY 10-K filed through March 25, max age 450 days. March final trading close to next March close, adjusted for distributions. FY balance sheet and previous December 13F median price for valuation. No outcome fitting.",
+ "distress":"At least one G17 veto or negative EBIT, negative free cash flow, annual sales decline, or EBIT margin down >=2 percentage points. Positive assets, sales and shares. CIK/ticker and December price link required. At least two of the five non-insider recovery inputs observed.",
+ "signals":{
+  "leverage":"Positive gross profit margin, SG&A/sales >=15%, and EBIT margin below prior year. Fixed expense proxy for operating leverage.",
+  "inventory":"Inventory/sales lower than prior year. Require positive prior inventory.",
+  "capex":"Capital spending down at least 15% with nondeclining cash flow from operations.",
+  "runway":"Cash plus twice latest free cash flow covers current debt plus second year maturities. Current debt, or first-year maturities when absent. Missing second year uses one-year cash + FCF against current debt.",
+  "insider":"Officer/director net purchase >=100000 USD with >=10% direct ownership increase, Jan 1 through Mar 25. No qualifying disclosure scores zero.",
+  "expectations":"Positive prior EBIT, current margin below prior and restoration of prior margin at current sales implies >=10% after-tax earnings yield on enterprise value. 25% tax. Proxy, no analyst consensus."
+ },
+ "policy":"One point per true, zero per false, half for unknown. Equal weight top third rounded up per year, split ties fractionally. Equal weight distressed baseline. Also compare within year and distress-count strata (1,2,3+). Payoff = weighted mean gain over absolute weighted mean loss. Hit rate uses positive net returns.",
+ "loss":-0.20,"winner":0.20,"bps":[10,30],
+ "holdout":"No model fitting. Even CIK pre-2017 is reference. Odd CIK pre-2017 is company holdout, even CIK 2017-19 period holdout, odd CIK 2017-19 joint holdout. Rank separately. Report separate never-before-seen CIKs versus prior recovery cohorts and G17 sample sensitivity. Years overlap earlier studies. No prospective claims.",
+ "gate":"Combined validation excludes reference rows. Require >=100 different CIKs on each tail, positive after-cost excess, positive matched excess, improved payoff and winner-vs-loss AUC above 0.5 in all three holdouts at both costs. No promotion without passing every condition.",
+ "secondary":"Next FY EBIT margin expansion for filings 330-400 days apart, disclose missing. Test each signal alone, confirmed institutional positions and removal of G17 cheap names separately. No portfolio changes."
+}

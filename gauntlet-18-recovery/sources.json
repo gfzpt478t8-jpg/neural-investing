@@ -1,0 +1,8 @@
+{
+  "fundamentals": "https://www.sec.gov/files/dera/data/financial-statement-data-sets/{year}q1.zip",
+  "prior": "Original 2014-2018 facts and reconciled holdings from gauntlet-17-veto. G17 cheap exclusions based on original G17 audit. Overlap with earlier research and retrospective symbol lists limits generalization.",
+  "providers": "Q4 holdings from financeapis.dev get_13f_holdings raw topN 500 and FormThirteen by manager and year. Only matched shares and original filings available by March 25. Position coverage sensitivity only. Late or amended records excluded.",
+  "finance": "Additional financeapis.dev get_insider_transactions P spot check of 2019 qualifying names returned five incomplete pages for thirteen requests. Use SEC original Forms 4/5 bulk for all signals. Missing API data does not exclude firms.",
+  "gaps": "Supplemental ticker-only differences exceeding 2pp in annual returns vs G17 price parquet. Sensitivity drops flagged rows, book yield above 100 and SIBN. Operating outcome is next fiscal year annual EBIT margin change. Unobserved next filings are excluded from operating metrics only.",
+  "replay": "sh gauntlet-18-recovery/run.sh"
+}

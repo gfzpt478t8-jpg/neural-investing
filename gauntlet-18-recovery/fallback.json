@@ -1,0 +1,1 @@
+{"ticker":"SIBN","year":2019,"source":"https://api.stockanalysis.com/api/symbol/s/SIBN/history?range=Max&period=Monthly","monthlyAdjusted":{"2019-03-01":18.84,"2020-03-02":11.95},"note":"March monthly bars labelled by first session. Historical archive missing March 2020. Confirmed entry within one cent."}
