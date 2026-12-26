@@ -1,0 +1,14 @@
+{
+  "base": "Gauntlet 12, 06dd107aaa8f731fe0cd36ed84aa2024bfbd5e72. Dated analyst rating, target and manually verified earnings forecast revisions with archive IDs. US Eastern publication dates.",
+  "baseArchive": "https://www.kaggle.com/datasets/miguelaenlle/massive-stock-news-analysis-db-for-nlpbacktests",
+  "baseDateWindow": ["2012-01-01", "2020-06-05"],
+  "supplement": "https://tickertick.com/datasets/TickerTick-stock-news-dataset.2025-05-26.json.bz2",
+  "supplementRelease": "https://github.com/hczhu/TickerTick-API/releases",
+  "supplementSha256": "831dae0ed8c516a1751b9973b096edec4eba95f33ec1df4adff752557c91c108",
+  "supplementDateWindow": ["2024-11-01", "2025-05-25"],
+  "supplementFields": ["ticker", "US Eastern publication date", "direction", "TickerTick story ID", "epoch timestamp"],
+  "membership": "https://github.com/Johnbrick123/sp500-data/releases/download/data/membership_intervals.parquet",
+  "membershipSha256": "a68fc79922980db6545d2d23e2e2ad8ac90c0a03072efeeb3dcbe1f73349998b",
+  "method": "TickerTick is a bounded reverse-chronological extract, single ticker with explicit ticker label and index membership. It captures reported upgrade, downgrade and target change directions. Headline date is the observation day and may lag the actual action. Syndication can repeat reports on different days. Discard stock-days with both signs. Count each remaining stock-day once. Return mean vote over prior 90 calendar days strictly excluding cutoff. Empty windows are unknown. No contemporaneous coverage between windows or in 2026.",
+  "rebuild": "Run recent.py with the compressed TickerTick archive and historical membership file, then rebuild.py with the restored Gauntlet 12 directory. Both scripts output numeric extracts and archive IDs only."
+}
