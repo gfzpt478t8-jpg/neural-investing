@@ -1,0 +1,17 @@
+{
+  "universe": "2013-12-20 G09-style main market-unseen annual filings, prior forecast exposure possible. Exclude all G01\u201311 market identifiers and all new names from nearest-neighbor training. 2026-03-25 separate strict validation excluding even earlier operating forecast candidate IDs. Historical calendar 2014 vs March 31 to November 30 2026, do not annualize or pool. Archived security lists select surviving firms, no claim of prospective proof.",
+  "signals": "1. Reproduce simple net extreme count on SIC groups >=3 firms. Industry portfolio based on top minus bottom decile counts (ceil), long positive, short negative. Compare same method on model and momentum. 2. Rank SIC median change in capex/sales, rising positive, two matched observations minimum. 3. Mean signed share change among reporting owners, minimum three managers. Compare coordinated (>=2 net buyers) versus isolated (+1) within industries when possible. Treat splits and passive flows as confounders.",
+  "pricing": "Valuation price via dated 13F per share anchor and split-adjusted price ratio up to cutoff. Frozen G09 DCF, point-in-time Treasury plus 550bp. One unit each leg, 10bp entry and exit, 30bp stress. 2026 no use of post-cutoff filings. Holds rebalanced only at entry.",
+  "decision": "All three are independent directional hypotheses. Require positive after-cost signs on both samples, positive over momentum and withstand 30bp and omitted industries. No significance claim with only two windows. No trades.",
+  "replay": "python3 restore.py 09 && sh gauntlet-12-industry/run.sh",
+  "markets": "Kaggle jacksoncrow/stock-market-dataset Yahoo adjusted closes, SEC company_tickers.json crosswalk, StockAnalysis monthly adjusted closes. Omit missing endpoints. Survivorship and ticker changes limit conclusions. Exclude prior market names from testing, allow them in training. 2026 excludes 12 G05 annual peer inputs. Both sets exclude test CIKs from all training. Raw filings may have appeared earlier.",
+  "method": "Formation prices via 13F September 2013 and December 2025 value/share scaled to Dec 19 2013 and Feb 2026 month-end. G09 peers through September 2013 and September 2025, no March 2026 lookahead. Annual statement shares, simplified cash and debt coverage in 2013. Momentum trailing year to November 2013 and February 2026. Cycle requires 3 names including 2 observations and holds whole industry. Flow is ranked across stocks. Raw 13F share changes include corporate actions. Ticker/name and CUSIP crosswalks provisional. No financing, impact or borrow costs.",
+  "sources": [
+    "https://www.sec.gov/files/dera/data/financial-statement-data-sets/{year}q{quarter}.zip",
+    "https://www.sec.gov/files/company_tickers.json",
+    "https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset",
+    "https://api.stockanalysis.com/api/symbol/s/{ticker}/history?range=Max&period=Monthly",
+    "financeapis.dev get_fred_observations DGS10 asOf formation date",
+    "SEC 13F file hashes, FormThirteen and financeapis.dev checks in flows.json and flows25.json"
+  ]
+}
